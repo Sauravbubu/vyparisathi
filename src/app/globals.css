@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand Trust Navy */
+  --color-navy-950: #090e1a;
+  --color-navy-900: #0f172a;
+  --color-navy-800: #1e293b;
+  --color-navy-700: #334155;
+
+  /* Primary Action Cobalt */
+  --color-cobalt-700: #1d4ed8;
+  --color-cobalt-600: #2563eb;
+  --color-cobalt-500: #3b82f6;
+  --color-cobalt-50: #eff6ff;
+
+  /* Verified Emerald / WhatsApp */
+  --color-emerald-brand-600: #16a34a;
+  --color-emerald-brand-500: #10b981;
+  --color-emerald-brand-50: #ecfdf5;
+
+  /* Surfaces & Borders */
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-border-hairline: #e2e8f0;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: #0f172a;
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* OnlineLegalIndia-style left-to-right orange hover swipe on mega-menu links */
+.oli-link-swipe {
+  background: linear-gradient(to right, #ef6906 49%, transparent 50%);
+  background-size: 210% 100%;
+  background-position: right bottom;
+  transition: background-position 220ms ease, color 180ms ease;
+}
+
+.oli-link-swipe:hover,
+.oli-link-swipe:focus-visible {
+  background-position: left bottom;
+  color: #ffffff;
+}

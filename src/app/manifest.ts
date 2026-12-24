@@ -1,0 +1,18 @@
+import type { MetadataRoute } from "next";
+import { BRAND_CONFIG } from "@/config/brand";
+
+export const dynamic = "force-static";
+
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    name: `${BRAND_CONFIG.name} — ${BRAND_CONFIG.tagline}`,
+    short_name: BRAND_CONFIG.shortName,
+    description: BRAND_CONFIG.description,
+    start_url: "/",
+    display: "standalone",
+    background_color: "#FFFFFF",
+    theme_color: "#0F172A",
+    lang: "en-IN",
+    categories: ["business", "finance", "legal"],
+  };
+}

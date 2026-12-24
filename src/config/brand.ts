@@ -1,0 +1,85 @@
+export interface NavLink {
+  label: string;
+  href: string;
+}
+
+export interface TrustStat {
+  value: string;
+  label: string;
+  sublabel: string;
+}
+
+export const BRAND_CONFIG = {
+  name: "Vyapari Sathi",
+  shortName: "Vyapari Sathi",
+  alternateNames: [
+    "VyapariSathi",
+    "Vyapari Sathi India",
+    "Byapari Sathi",
+    "vyparisathi.com",
+    "vyparisathi.in",
+  ],
+  legalName: "Vyapari Sathi Advisory Services Pvt. Ltd.",
+  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://vyparisathi.com").replace(
+    /\/+$/,
+    ""
+  ),
+  alternateSiteUrl: "https://vyparisathi.in",
+  tagline: "Digital Speed. Local Physical Trust.",
+  seoTitle:
+    "Vyapari Sathi — GST Registration, Company Incorporation, ITR & Legal Compliance in India",
+  usp: "Physical Service Point Presence Across 20+ States in India",
+  shortUsp: "20+ States Physical Presence",
+  description:
+    "Vyapari Sathi (vyparisathi.com) is India's phygital GST registration, Private Limited company incorporation, ITR filing, Trademark & FSSAI compliance platform across 20+ states.",
+  defaultWhatsapp: process.env.NEXT_PUBLIC_DEFAULT_WHATSAPP || "919876543210",
+  supportEmail: "help@vyparisathi.com",
+  grievanceEmail: "privacy@vyparisathi.com",
+  supportPhone: "+91 1800-120-4590",
+  timings: "Mon – Sat, 9:30 AM – 7:00 PM IST",
+  hqAddress:
+    "Unit 402, Trade Tower, Saheed Nagar, Bhubaneswar, Odisha 751007",
+  foundedYear: 2021,
+  cinPlaceholder: "U74999OR2021PTC038192",
+  navLinks: [
+    { label: "Services", href: "/services" },
+    { label: "MCA Name Search", href: "/tools/mca-name-search" },
+    { label: "20+ State Centers", href: "/locations" },
+    { label: "About", href: "/about" },
+    { label: "Contact", href: "/contact" },
+  ] as NavLink[],
+  trustStats: [
+    {
+      value: "20+",
+      label: "Indian States",
+      sublabel: "Physical service points",
+    },
+    {
+      value: "35+",
+      label: "Local Centers",
+      sublabel: "Walk-in & WhatsApp desks",
+    },
+    {
+      value: "18,500+",
+      label: "Businesses Served",
+      sublabel: "MSMEs, startups & traders",
+    },
+    {
+      value: "4.9/5",
+      label: "Client Rating",
+      sublabel: "Verified founder feedback",
+    },
+  ] as TrustStat[],
+  popularSearchTags: [
+    { label: "GST Reg", query: "GST Registration" },
+    { label: "Pvt Ltd", query: "Private Limited" },
+    { label: "ITR", query: "ITR Filing" },
+    { label: "Trademark", query: "Trademark" },
+    { label: "FSSAI", query: "FSSAI" },
+    { label: "MSME", query: "Udyam" },
+  ],
+  social: {
+    linkedin: "https://linkedin.com",
+    twitter: "https://x.com",
+  },
+} as const;
