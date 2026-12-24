@@ -14,5 +14,12 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#0F172A",
     lang: "en-IN",
     categories: ["business", "finance", "legal"],
+    icons: [
+      {
+        src: "/images/logo-square.png",
+        sizes: "512x512",
+        type: "image/png",
+      },
+    ],
   };
 }

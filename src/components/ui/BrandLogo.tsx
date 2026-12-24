@@ -8,54 +8,46 @@ interface BrandLogoProps {
 }
 
 export function BrandLogo({ variant = "dark", className }: BrandLogoProps) {
+  const isLightHeader = variant === "dark";
+
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
+      <img
+        src={
+          isLightHeader
+            ? "/images/logo-emblem.png"
+            : "/images/logo-emblem-dark.png"
+        }
+        alt={`${BRAND_CONFIG.name} emblem`}
+        width={44}
+        height={44}
+        className="h-10 w-10 shrink-0 object-contain sm:h-11 sm:w-11"
+      />
+
       <span
+        aria-hidden="true"
         className={cn(
-          "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl shadow-sm",
-          variant === "dark"
-            ? "bg-navy-900 text-white"
-            : "bg-cobalt-600 text-white"
+          "h-8 w-[1.5px] shrink-0 rounded-full",
+          isLightHeader ? "bg-[#0A2463]/25" : "bg-white/25"
         )}
-      >
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M4 17.5L12 4L20 17.5H4Z"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M9 17.5L12 12L15 17.5"
-            stroke="#10B981"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </span>
+      />
+
       <span className="flex flex-col leading-none">
-        <span
-          className={cn(
-            "font-heading text-lg font-extrabold tracking-tight",
-            variant === "dark" ? "text-navy-900" : "text-white"
-          )}
-        >
-          {BRAND_CONFIG.name}
+        <span className="font-heading text-[19px] font-extrabold tracking-tight sm:text-[21px]">
+          <span className={isLightHeader ? "text-[#0A2463]" : "text-white"}>
+            Vyapari{" "}
+          </span>
+          <span className={isLightHeader ? "text-[#F06906]" : "text-[#FB923C]"}>
+            Sathi
+          </span>
         </span>
         <span
           className={cn(
-            "mt-0.5 text-[10px] font-semibold uppercase tracking-[0.14em]",
-            variant === "dark" ? "text-cobalt-600" : "text-emerald-400"
+            "mt-0.5 text-[10px] font-semibold tracking-wide",
+            isLightHeader ? "text-slate-600" : "text-slate-300"
           )}
         >
-          20+ States · Phygital
+          GST &amp; Business Compliance · 20+ States
         </span>
       </span>
     </span>

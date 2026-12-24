@@ -78,7 +78,7 @@ export function buildOrganizationSchema() {
     alternateName: [...BRAND_CONFIG.alternateNames],
     legalName: BRAND_CONFIG.legalName,
     url: BRAND_CONFIG.siteUrl,
-    logo: absoluteUrl("/images/services-directory-hero.jpg"),
+    logo: absoluteUrl("/images/logo-square.png"),
     image: absoluteUrl("/images/hero-phygital-office.jpg"),
     description: BRAND_CONFIG.description,
     telephone: BRAND_CONFIG.supportPhone,
