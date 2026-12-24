@@ -117,7 +117,7 @@ export function PredictiveSearchBar({
           "flex items-center rounded-2xl border bg-white transition",
           isFocused
             ? "border-cobalt-600 ring-4 ring-cobalt-600/10 shadow-md"
-            : "border-slate-300 shadow-sm hover:border-slate-400",
+            : "border-orange-200/90 shadow-sm hover:border-orange-300",
           size === "lg" ? "px-4 py-1.5" : "px-3.5 py-1"
         )}
       >
@@ -164,7 +164,7 @@ export function PredictiveSearchBar({
 
       {showDropdown ? (
         <div
-          className="absolute left-0 right-0 top-[calc(100%+8px)] z-40 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl"
+          className="absolute left-0 right-0 top-[calc(100%+8px)] z-40 overflow-hidden rounded-2xl border border-orange-200/80 bg-white shadow-xl"
           role="listbox"
         >
           {results.length > 0 ? (
@@ -177,7 +177,7 @@ export function PredictiveSearchBar({
                     aria-selected={idx === activeIndex}
                     className={cn(
                       "flex items-center justify-between gap-3 px-4 py-3 transition",
-                      idx === activeIndex ? "bg-cobalt-50/70" : "hover:bg-slate-50"
+                      idx === activeIndex ? "bg-cobalt-50/70" : "hover:bg-orange-50/50"
                     )}
                   >
                     <button
@@ -231,7 +231,7 @@ export function PredictiveSearchBar({
                   </li>
                 ))}
               </ul>
-              <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50 px-4 py-2.5 text-xs">
+              <div className="flex items-center justify-between border-t border-orange-100 bg-orange-50/60 px-4 py-2.5 text-xs">
                 <span className="text-slate-500">
                   Showing top {results.length} matches
                 </span>

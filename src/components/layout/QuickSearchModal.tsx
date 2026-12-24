@@ -41,7 +41,7 @@ export function QuickSearchModal() {
             initial={{ opacity: 0, y: -12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
-            className="relative z-10 w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl"
+            className="relative z-10 w-full max-w-lg rounded-2xl border border-orange-200/80 bg-white p-4 shadow-2xl"
           >
             <div className="mb-3 flex items-center justify-between">
               <p className="font-heading text-sm font-bold text-navy-900">
@@ -74,7 +74,7 @@ export function QuickSearchModal() {
                     closeQuickSearch();
                     router.push(`/services?q=${encodeURIComponent(tag.query)}`);
                   }}
-                  className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:border-cobalt-300 hover:bg-cobalt-50 hover:text-cobalt-700"
+                  className="rounded-full border border-orange-200/80 bg-orange-50/70 px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:border-cobalt-300 hover:bg-cobalt-50 hover:text-cobalt-700"
                 >
                   {tag.label}
                 </button>

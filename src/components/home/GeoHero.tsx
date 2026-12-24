@@ -42,11 +42,11 @@ export function GeoHero() {
   const directWaUrl = buildBranchDirectWhatsAppUrl(matchedBranch, pincode);
 
   return (
-    <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-slate-50 via-white to-white">
+    <section className="relative overflow-hidden border-b border-orange-200/70 bg-gradient-to-b from-orange-100/70 via-orange-50/60 to-[#FFFDFB]">
       {/* Subtle grid background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#e2e8f066_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f066_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_70%_55%_at_50%_0%,#000_60%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#f069061a_1px,transparent_1px),linear-gradient(to_bottom,#f069061a_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_70%_55%_at_50%_0%,#000_60%,transparent_100%)]"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-6 sm:pb-20 sm:pt-14 lg:px-8">
@@ -107,7 +107,7 @@ export function GeoHero() {
                   <Link
                     key={tag.label}
                     href={`/services?q=${encodeURIComponent(tag.query)}`}
-                    className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 shadow-xs transition hover:border-cobalt-300 hover:bg-cobalt-50 hover:text-cobalt-700"
+                    className="rounded-full border border-orange-200/80 bg-white px-3 py-1 text-xs font-semibold text-slate-700 shadow-xs transition hover:border-cobalt-300 hover:bg-cobalt-50 hover:text-cobalt-700"
                   >
                     {tag.label}
                   </Link>
@@ -129,7 +129,7 @@ export function GeoHero() {
               </button>
               <Link
                 href="/tools/mca-name-search"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-navy-900 transition hover:border-cobalt-600 hover:text-cobalt-700"
+                className="inline-flex items-center gap-2 rounded-xl border border-orange-200 bg-white px-5 py-3 text-sm font-semibold text-navy-900 transition hover:border-cobalt-600 hover:text-cobalt-700"
               >
                 <Sparkles className="h-4 w-4 text-cobalt-600" />
                 Check Company Name
@@ -145,8 +145,8 @@ export function GeoHero() {
             transition={{ duration: 0.45, delay: 0.08 }}
             className="lg:col-span-5"
           >
-            <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/60">
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100">
+            <div className="overflow-hidden rounded-3xl border border-orange-200/80 bg-white shadow-xl shadow-orange-200/40">
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-orange-50">
                 <img
                   src="/images/hero-phygital-office.jpg"
                   alt="Indian Chartered Accountant advising an entrepreneur at a modern local service point"
@@ -161,7 +161,7 @@ export function GeoHero() {
               </div>
 
               <div className="p-6">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div className="flex items-center justify-between border-b border-orange-100 pb-4">
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-wider text-cobalt-600">
                     Your Matched Service Point
@@ -187,7 +187,7 @@ export function GeoHero() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5 pt-1">
-                  <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
+                  <div className="rounded-xl border border-orange-100 bg-orange-50/60 p-3">
                     <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
                       Languages
                     </p>
@@ -195,7 +195,7 @@ export function GeoHero() {
                       {matchedBranch.languages.slice(0, 3).join(", ")}
                     </p>
                   </div>
-                  <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
+                  <div className="rounded-xl border border-orange-100 bg-orange-50/60 p-3">
                     <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
                       Network Reach
                     </p>

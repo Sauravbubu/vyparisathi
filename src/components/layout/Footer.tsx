@@ -22,7 +22,7 @@ export function Footer() {
   const categories = SERVICE_CATEGORIES.filter((c) => c.id !== "all");
 
   return (
-    <footer className="bg-navy-900 text-slate-300 pb-20 md:pb-0">
+    <footer className="border-t-2 border-cobalt-500/70 bg-navy-900 text-slate-300 pb-20 md:pb-0">
       {/* Top trust strip */}
       <div className="border-b border-navy-800 bg-navy-950/60">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">

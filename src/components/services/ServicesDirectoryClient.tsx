@@ -101,7 +101,7 @@ export function ServicesDirectoryClient() {
             value={query}
             onChange={(e) => handleQueryChange(e.target.value)}
             placeholder="Search by service name, keyword (e.g. GST, FSSAI, LLP, DSC)..."
-            className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-9 text-sm text-navy-900 placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
+            className="w-full rounded-xl border border-orange-200/90 bg-white py-2.5 pl-10 pr-9 text-sm text-navy-900 placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
           />
           {query ? (
             <button
@@ -124,7 +124,7 @@ export function ServicesDirectoryClient() {
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortMode)}
             aria-label="Sort services"
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-navy-900 focus:border-cobalt-600 focus:outline-none"
+            className="rounded-xl border border-orange-200/90 bg-white px-3 py-2.5 text-sm font-medium text-navy-900 focus:border-cobalt-600 focus:outline-none"
           >
             <option value="popular">Most Popular</option>
             <option value="fastest">Fast Turnaround</option>
@@ -146,8 +146,8 @@ export function ServicesDirectoryClient() {
                 className={cn(
                   "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition",
                   active
-                    ? "border-navy-900 bg-navy-900 text-white"
-                    : "border-slate-200 bg-white text-slate-700"
+                    ? "border-cobalt-600 bg-cobalt-600 text-white"
+                    : "border-orange-200/80 bg-white text-slate-700"
                 )}
               >
                 {cat.id === "all" ? "ALL" : cat.shortLabel}
@@ -161,7 +161,7 @@ export function ServicesDirectoryClient() {
       <div className="mt-8 grid gap-8 lg:grid-cols-12">
         {/* Desktop Sidebar */}
         <aside className="hidden lg:col-span-3 lg:block">
-          <div className="sticky top-24 rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+          <div className="sticky top-24 rounded-2xl border border-orange-200/70 bg-orange-50/60 p-4">
             <div className="mb-3 flex items-center gap-2 px-2 text-xs font-bold uppercase tracking-wider text-slate-500">
               <SlidersHorizontal className="h-3.5 w-3.5" />
               Categories
@@ -181,7 +181,7 @@ export function ServicesDirectoryClient() {
                     className={cn(
                       "flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm transition",
                       active
-                        ? "bg-navy-900 font-semibold text-white shadow-xs"
+                        ? "bg-cobalt-600 font-semibold text-white shadow-xs"
                         : "text-slate-700 hover:bg-white hover:text-navy-900"
                     )}
                   >
@@ -189,7 +189,7 @@ export function ServicesDirectoryClient() {
                     <span
                       className={cn(
                         "rounded-full px-2 py-0.5 text-[10px] font-bold",
-                        active ? "bg-white/20 text-white" : "bg-slate-200/80 text-slate-600"
+                        active ? "bg-white/20 text-white" : "bg-orange-200/60 text-orange-950"
                       )}
                     >
                       {count}
@@ -234,7 +234,7 @@ export function ServicesDirectoryClient() {
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 px-6 py-14 text-center">
+            <div className="rounded-2xl border border-orange-200/70 bg-orange-50/60 px-6 py-14 text-center">
               <p className="font-heading text-lg font-bold text-navy-900">
                 Didn&apos;t find your service?
               </p>

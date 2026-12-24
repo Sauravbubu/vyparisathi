@@ -10,11 +10,17 @@
   --color-navy-800: #1e293b;
   --color-navy-700: #334155;
 
-  /* Primary Action Cobalt */
-  --color-cobalt-700: #1d4ed8;
-  --color-cobalt-600: #2563eb;
-  --color-cobalt-500: #3b82f6;
-  --color-cobalt-50: #eff6ff;
+  /* Primary Brand Warm Saffron-Orange (mapped onto cobalt-* utilities) */
+  --color-cobalt-50: #fff7ed;
+  --color-cobalt-100: #ffedd5;
+  --color-cobalt-200: #fed7aa;
+  --color-cobalt-300: #fdba74;
+  --color-cobalt-400: #fb923c;
+  --color-cobalt-500: #f97316;
+  --color-cobalt-600: #f06906;
+  --color-cobalt-700: #d95600;
+  --color-cobalt-800: #9a3412;
+  --color-cobalt-900: #7c2d12;
 
   /* Verified Emerald / WhatsApp */
   --color-emerald-brand-600: #16a34a;
@@ -23,8 +29,8 @@
 
   /* Surfaces & Borders */
   --color-surface: #ffffff;
-  --color-surface-muted: #f8fafc;
-  --color-border-hairline: #e2e8f0;
+  --color-surface-muted: #fff7ed;
+  --color-border-hairline: #fed7aa;
 }
 
 @layer base {
@@ -37,7 +43,12 @@
   body {
     font-family: var(--font-sans);
     color: #0f172a;
-    background-color: #ffffff;
+    background-color: #fffbf7;
+  }
+
+  ::selection {
+    background-color: #ffedd5;
+    color: #7c2d12;
   }
 
   h1, h2, h3, h4, h5, h6 {

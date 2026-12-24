@@ -62,7 +62,7 @@ export default function AboutPage() {
   ]);
 
   return (
-    <div className="bg-white">
+    <div className="bg-[#FFFDFB]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
@@ -96,7 +96,7 @@ export default function AboutPage() {
       </section>
 
       {/* Stats */}
-      <section className="border-b border-slate-200 bg-slate-50 py-10">
+      <section className="border-b border-orange-200/70 bg-orange-50/70 py-10">
         <div className="mx-auto grid max-w-5xl grid-cols-2 gap-6 px-4 sm:grid-cols-4 sm:px-6 lg:px-8">
           {BRAND_CONFIG.trustStats.map((s) => (
             <div key={s.label}>
@@ -129,7 +129,7 @@ export default function AboutPage() {
         </div>
 
         <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+          <div className="rounded-2xl border border-orange-200/70 bg-orange-50/60 p-6">
             <h3 className="font-heading text-lg font-bold text-slate-700">
               Online-Only Compliance Platforms
             </h3>
@@ -168,7 +168,7 @@ export default function AboutPage() {
       </section>
 
       {/* Expert Team Structure */}
-      <section className="border-y border-slate-200 bg-slate-50 py-14">
+      <section className="border-y border-orange-200/70 bg-orange-50/70 py-14">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-heading text-2xl font-extrabold text-navy-900 sm:text-3xl">
             Our Expert Team Structure
@@ -179,7 +179,7 @@ export default function AboutPage() {
               return (
                 <div
                   key={t.role}
-                  className="rounded-2xl border border-slate-200 bg-white p-5"
+                  className="rounded-2xl border border-orange-200/70 bg-white p-5"
                 >
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-cobalt-50 text-cobalt-600">
                     <Icon className="h-5 w-5" />

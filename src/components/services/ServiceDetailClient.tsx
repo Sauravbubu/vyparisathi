@@ -45,11 +45,11 @@ export function ServiceDetailClient({
   };
 
   return (
-    <div className="bg-white">
+    <div className="bg-[#FFFDFB]">
       {/* Breadcrumb bar */}
       <nav
         aria-label="Breadcrumb"
-        className="border-b border-slate-200 bg-slate-50"
+        className="border-b border-orange-200/70 bg-gradient-to-b from-orange-50/90 to-[#FFFBF5]"
       >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-1.5 px-4 py-3 text-xs text-slate-500 sm:px-6 lg:px-8">
           <Link href="/" className="hover:text-navy-900">
@@ -102,7 +102,7 @@ export function ServiceDetailClient({
               </p>
 
               {/* Fee highlight */}
-              <div className="mt-5 flex flex-wrap items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <div className="mt-5 flex flex-wrap items-center gap-4 rounded-2xl border border-orange-200/70 bg-orange-50/50 p-4">
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                     Starting Professional Fee
@@ -116,7 +116,7 @@ export function ServiceDetailClient({
                     ) : null}
                   </p>
                 </div>
-                <div className="h-8 w-px bg-slate-200 hidden sm:block" />
+                <div className="h-8 w-px bg-orange-200 hidden sm:block" />
                 <p className="text-xs text-slate-600 max-w-md">
                   <strong className="font-semibold text-navy-900">Fee Note:</strong>{" "}
                   {service.govtFeeNote}
@@ -124,7 +124,7 @@ export function ServiceDetailClient({
               </div>
 
               {/* Category Editorial Artwork */}
-              <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-xs">
+              <div className="mt-5 overflow-hidden rounded-2xl border border-orange-200/70 bg-orange-50/50 shadow-xs">
                 <div className="aspect-[16/9] w-full overflow-hidden sm:aspect-[21/9]">
                   <img
                     src={artwork.src}
@@ -133,7 +133,7 @@ export function ServiceDetailClient({
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-white px-4 py-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-orange-100 bg-white px-4 py-2.5">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold text-navy-900">
                     <span className="h-2 w-2 rounded-full bg-emerald-500" />
                     {artwork.badge}
@@ -177,7 +177,7 @@ export function ServiceDetailClient({
                 {service.whatsIncluded.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-sm text-navy-900"
+                    className="flex items-start gap-2.5 rounded-xl border border-orange-200/70 bg-orange-50/50 p-3.5 text-sm text-navy-900"
                   >
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                     <span>{item}</span>
@@ -195,7 +195,7 @@ export function ServiceDetailClient({
                 {service.documentsRequired.map((doc) => (
                   <div
                     key={doc}
-                    className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white p-3.5 text-sm text-slate-700"
+                    className="flex items-start gap-2.5 rounded-xl border border-orange-200/70 bg-white p-3.5 text-sm text-slate-700"
                   >
                     <FileText className="mt-0.5 h-4 w-4 shrink-0 text-cobalt-600" />
                     <span>{doc}</span>
@@ -214,7 +214,7 @@ export function ServiceDetailClient({
                   <div
                     id={`step-${idx + 1}`}
                     key={step.title}
-                    className="relative flex gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5"
+                    className="relative flex gap-4 rounded-2xl border border-orange-200/70 bg-white p-4 sm:p-5"
                   >
                     <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy-900 font-heading text-sm font-bold text-white">
                       {idx + 1}
@@ -248,7 +248,7 @@ export function ServiceDetailClient({
                   return (
                     <div
                       key={faq.question}
-                      className="overflow-hidden rounded-2xl border border-slate-200 bg-white"
+                      className="overflow-hidden rounded-2xl border border-orange-200/70 bg-white"
                     >
                       <button
                         type="button"
@@ -267,7 +267,7 @@ export function ServiceDetailClient({
                         />
                       </button>
                       {open ? (
-                        <div className="border-t border-slate-100 px-5 pb-4 pt-3 text-sm leading-relaxed text-slate-600">
+                        <div className="border-t border-orange-100 px-5 pb-4 pt-3 text-sm leading-relaxed text-slate-600">
                           {faq.answer}
                         </div>
                       ) : null}
@@ -282,7 +282,7 @@ export function ServiceDetailClient({
           <aside className="lg:col-span-4">
             <div
               id="sticky-lead-card"
-              className="sticky top-24 rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-200/60 overflow-hidden"
+              className="sticky top-24 rounded-2xl border border-orange-200/80 bg-white shadow-xl shadow-orange-200/40 overflow-hidden"
             >
               <div className="border-b border-slate-100 bg-navy-900 px-5 py-4 text-white">
                 <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
@@ -312,7 +312,7 @@ export function ServiceDetailClient({
         </div>
 
         {/* Related Services */}
-        <section className="mt-16 border-t border-slate-200 pt-12">
+        <section className="mt-16 border-t border-orange-200/70 pt-12">
           <div className="flex items-end justify-between gap-4">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-cobalt-600">

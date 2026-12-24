@@ -10,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: BRAND_CONFIG.description,
     start_url: "/",
     display: "standalone",
-    background_color: "#FFFFFF",
-    theme_color: "#0F172A",
+    background_color: "#FFF7ED",
+    theme_color: "#F06906",
     lang: "en-IN",
     categories: ["business", "finance", "legal"],
     icons: [

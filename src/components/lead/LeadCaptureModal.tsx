@@ -90,7 +90,7 @@ export function LeadCaptureModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="relative z-10 max-h-[92vh] w-full max-w-md overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl"
+            className="relative z-10 max-h-[92vh] w-full max-w-md overflow-y-auto rounded-2xl border border-orange-200/80 bg-white shadow-2xl"
           >
             {showDoubtRecovery ? (
               /* Drop-off / Doubt Recovery Popup */
@@ -144,7 +144,7 @@ export function LeadCaptureModal() {
             ) : (
               /* Primary 3-Field Lead Capture View */
               <div>
-                <div className="flex items-start justify-between border-b border-slate-100 bg-slate-50/80 px-5 py-4">
+                <div className="flex items-start justify-between border-b border-orange-100 bg-orange-50/80 px-5 py-4">
                   <div className="pr-3">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 border border-emerald-200/70">
                       <MapPin className="h-3 w-3" />
@@ -178,7 +178,7 @@ export function LeadCaptureModal() {
                     onSubmitted={() => setHasSubmitted(true)}
                   />
 
-                  <div className="mt-4 flex items-center justify-center gap-2 border-t border-slate-100 pt-3 text-[11px] text-slate-500">
+                  <div className="mt-4 flex items-center justify-center gap-2 border-t border-orange-100 pt-3 text-[11px] text-slate-500">
                     <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
                     DPDP-aligned privacy · Instant local WhatsApp handoff
                   </div>

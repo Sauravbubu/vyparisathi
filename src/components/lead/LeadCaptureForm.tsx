@@ -361,7 +361,7 @@ export function LeadCaptureForm({
                 "w-full rounded-xl border bg-white py-2.5 pl-11 pr-3 text-sm font-medium text-navy-900 placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15",
                 otpVerified
                   ? "border-emerald-300 bg-emerald-50/40 text-emerald-900"
-                  : "border-slate-300"
+                  : "border-orange-200/90"
               )}
             />
           </div>
@@ -412,7 +412,7 @@ export function LeadCaptureForm({
                   setOtpCode(sanitizeDigits(e.target.value, 6));
                   setOtpError(null);
                 }}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm tracking-[0.2em] text-navy-900 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
+                className="w-full rounded-lg border border-orange-200/90 bg-white px-3 py-2 font-mono text-sm tracking-[0.2em] text-navy-900 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
               />
               <button
                 type="button"
@@ -453,7 +453,7 @@ export function LeadCaptureForm({
           placeholder="e.g., 751007, 400051, 560038"
           value={pincode}
           onChange={(e) => handlePincodeChange(e.target.value)}
-          className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium tracking-wider text-navy-900 placeholder:tracking-normal placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
+          className="w-full rounded-xl border border-orange-200/90 bg-white px-3.5 py-2.5 text-sm font-medium tracking-wider text-navy-900 placeholder:tracking-normal placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
         />
 
         {matchedBranch ? (
@@ -505,7 +505,7 @@ export function LeadCaptureForm({
             onFocus={() => setAadhaarFocused(true)}
             onBlur={() => setAadhaarFocused(false)}
             onChange={(e) => handleAadhaarChange(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 pr-9 font-mono text-sm font-medium tracking-[0.12em] text-navy-900 placeholder:tracking-normal placeholder:font-sans placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
+            className="w-full rounded-xl border border-orange-200/90 bg-white px-3.5 py-2.5 pr-9 font-mono text-sm font-medium tracking-[0.12em] text-navy-900 placeholder:tracking-normal placeholder:font-sans placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
           />
           <Lock className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-600" />
         </div>

@@ -44,7 +44,7 @@ export function SeoCoverageBand() {
   return (
     <section
       aria-labelledby="seo-overview-heading"
-      className="border-t border-slate-200 bg-white py-14 sm:py-16"
+      className="border-t border-orange-200/70 bg-[#FFFDFB] py-14 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Brand & Value Overview */}
@@ -82,7 +82,7 @@ export function SeoCoverageBand() {
         </div>
 
         {/* High-Intent Service Quick Links Grid */}
-        <div className="grid gap-6 border-t border-slate-100 pt-10 md:grid-cols-3">
+        <div className="grid gap-6 border-t border-orange-100 pt-10 md:grid-cols-3">
           {QUICK_SERVICE_GROUPS.map((group) => (
             <div key={group.heading}>
               <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-navy-900">
@@ -106,7 +106,7 @@ export function SeoCoverageBand() {
         </div>
 
         {/* Crawlable 20+ States Local Compliance Links */}
-        <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
+        <div className="rounded-2xl border border-orange-200/70 bg-orange-50/60 p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="inline-flex items-center gap-2 font-heading text-sm font-bold text-navy-900">
               <MapPin className="h-4 w-4 text-emerald-600" />
@@ -124,7 +124,7 @@ export function SeoCoverageBand() {
               <Link
                 key={st.stateCode}
                 href={`/locations?state=${st.stateCode}`}
-                className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-cobalt-300 hover:bg-cobalt-50 hover:text-cobalt-800"
+                className="rounded-full border border-orange-200/70 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-cobalt-300 hover:bg-cobalt-50 hover:text-cobalt-800"
               >
                 {BRAND_CONFIG.name} {st.stateName}
               </Link>

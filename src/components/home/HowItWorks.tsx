@@ -16,7 +16,7 @@ const STEPS = [
     description:
       "Confirm Mobile (OTP), 6-digit Pincode (to match your nearest state office), and masked Aadhaar for KYC readiness. Zero payment screen.",
     icon: ShieldCheck,
-    accent: "bg-navy-900/5 text-navy-900 border-slate-300",
+    accent: "bg-orange-100/70 text-navy-900 border-orange-200",
   },
   {
     step: "03",
@@ -30,7 +30,7 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section className="bg-white py-14 sm:py-20">
+    <section className="bg-[#FFFDFB] py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-xs font-bold uppercase tracking-wider text-cobalt-600">
@@ -50,7 +50,7 @@ export function HowItWorks() {
             return (
               <div
                 key={item.step}
-                className="relative rounded-2xl border border-slate-200 bg-slate-50/60 p-6 transition hover:bg-white hover:shadow-md"
+                className="relative rounded-2xl border border-orange-200/70 bg-orange-50/50 p-6 transition hover:border-orange-300 hover:bg-white hover:shadow-md hover:shadow-orange-100/60"
               >
                 <div className="flex items-center justify-between">
                   <span
@@ -58,7 +58,7 @@ export function HowItWorks() {
                   >
                     <Icon className="h-5 w-5" />
                   </span>
-                  <span className="font-heading text-3xl font-extrabold text-slate-200">
+                  <span className="font-heading text-3xl font-extrabold text-orange-200">
                     {item.step}
                   </span>
                 </div>

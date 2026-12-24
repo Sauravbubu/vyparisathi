@@ -102,7 +102,7 @@ export function McaNameSearchWidget({
           ? "border-navy-800 bg-navy-900 p-6 text-white shadow-xl sm:p-8 lg:p-10"
           : isEmbedded
           ? "border-cobalt-200 bg-gradient-to-br from-cobalt-50/70 to-white p-5 sm:p-6"
-          : "border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+          : "border-orange-200/80 bg-white p-6 shadow-sm shadow-orange-100/50 sm:p-8"
       )}
     >
       <div className={cn("flex flex-col gap-3", isBanner && "lg:flex-row lg:items-end lg:justify-between")}>
@@ -170,7 +170,7 @@ export function McaNameSearchWidget({
                     : "bg-navy-900 border-navy-900 text-white"
                   : isBanner
                   ? "bg-navy-800 border-navy-700 text-slate-300 hover:border-slate-500"
-                  : "bg-white border-slate-300 text-slate-700 hover:border-slate-400"
+                  : "bg-white border-orange-200/80 text-slate-700 hover:border-orange-300"
               )}
             >
               {opt.label}
@@ -189,7 +189,7 @@ export function McaNameSearchWidget({
                 setError(null);
               }}
               placeholder="e.g., Kalinga Tech, Nova Foods, Zenith Logistics..."
-              className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm font-medium text-navy-900 placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/20"
+              className="w-full rounded-xl border border-orange-200/90 bg-white py-3 pl-10 pr-4 text-sm font-medium text-navy-900 placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/20"
             />
           </div>
           <button

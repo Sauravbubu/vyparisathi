@@ -460,7 +460,7 @@ export function Header() {
                 type="button"
                 onClick={() => setIsLocationOpen((v) => !v)}
                 aria-expanded={isLocationOpen}
-                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#c7e3ff] transition-colors hover:text-white"
+                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-orange-200 transition-colors hover:text-white"
               >
                 <MapPin className="h-3.5 w-3.5 shrink-0 text-[#76c13e]" />
                 <span className="max-w-[125px] truncate sm:max-w-[180px]">
@@ -470,8 +470,8 @@ export function Header() {
               </button>
 
               {isLocationOpen ? (
-                <div className="absolute right-0 top-[calc(100%+10px)] z-50 w-[300px] overflow-hidden rounded-xl border border-slate-200 bg-white text-navy-900 shadow-2xl sm:w-[340px]">
-                  <div className="border-b border-slate-100 bg-slate-50 px-4 py-3">
+                <div className="absolute right-0 top-[calc(100%+10px)] z-50 w-[300px] overflow-hidden rounded-xl border border-orange-200/80 bg-white text-navy-900 shadow-2xl sm:w-[340px]">
+                  <div className="border-b border-orange-100 bg-orange-50/70 px-4 py-3">
                     <div className="flex items-center justify-between">
                       <p className="text-xs font-bold uppercase tracking-wider text-navy-900">
                         State / Pincode Switcher
@@ -596,7 +596,7 @@ export function Header() {
       {/* ================================================================= */}
       {/* Tier 2: Main White Navigation Bar (#ffffff, height 66px)          */}
       {/* ================================================================= */}
-      <div className="w-full border-b border-[#c6c6c6] bg-white shadow-[0_0_7px_rgba(0,0,0,0.22)]">
+      <div className="w-full border-b border-orange-200/80 bg-[#fffdfb] shadow-[0_2px_10px_rgba(240,105,6,0.08)]">
         <div className="mx-auto flex h-[66px] max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
           {/* Left: Brand Logo */}
           <Link href="/" className="shrink-0 focus:outline-none">
@@ -647,7 +647,7 @@ export function Header() {
                           aria-expanded={isOpen}
                           className={cn(
                             "inline-flex h-[66px] items-center gap-1 whitespace-nowrap px-2.5 text-[13px] font-medium text-[#2d3133] transition-colors xl:px-3",
-                            isOpen ? "bg-[#eeeeee] text-black" : "hover:bg-[#eeeeee]"
+                            isOpen ? "bg-orange-50 text-black" : "hover:bg-orange-50"
                           )}
                         >
                           <span>{item.label}</span>
@@ -660,8 +660,8 @@ export function Header() {
                         <Link
                           href={item.href || "/services"}
                           className={cn(
-                            "inline-flex h-[66px] items-center whitespace-nowrap px-2.5 text-[13px] font-medium text-[#2d3133] transition-colors hover:bg-[#eeeeee] xl:px-3",
-                            isActiveDirect && "font-semibold text-[#1c5c96]"
+                            "inline-flex h-[66px] items-center whitespace-nowrap px-2.5 text-[13px] font-medium text-[#2d3133] transition-colors hover:bg-orange-50 xl:px-3",
+                            isActiveDirect && "font-semibold text-[#d95600]"
                           )}
                         >
                           {item.label}
@@ -718,7 +718,7 @@ export function Header() {
                               {item.columns?.map((col, colIdx) => (
                                 <div key={colIdx} className="min-w-0">
                                   {col.heading ? (
-                                    <h3 className="mb-2 flex items-center gap-2 text-[12px] font-bold text-[#1c5c96]">
+                                    <h3 className="mb-2 flex items-center gap-2 text-[12px] font-bold text-[#d95600]">
                                       {col.icon === "briefcase" ? (
                                         <Briefcase className="h-4 w-4 shrink-0 text-[#42a239]" />
                                       ) : (
@@ -780,8 +780,8 @@ export function Header() {
                       key={link.href}
                       href={link.href}
                       className={cn(
-                        "inline-flex h-[66px] items-center whitespace-nowrap px-3.5 text-[13px] font-medium transition-colors hover:bg-[#eeeeee]",
-                        active ? "font-semibold text-[#1c5c96]" : "text-[#2d3133]"
+                        "inline-flex h-[66px] items-center whitespace-nowrap px-3.5 text-[13px] font-medium transition-colors hover:bg-orange-50",
+                        active ? "font-semibold text-[#d95600]" : "text-[#2d3133]"
                       )}
                     >
                       {link.label}
@@ -841,8 +841,8 @@ export function Header() {
       {/* Mobile Accordion Navigation Drawer                                */}
       {/* ================================================================= */}
       {isMobileMenuOpen ? (
-        <div className="max-h-[calc(100vh-108px)] overflow-y-auto border-b border-slate-200 bg-white px-4 pb-6 pt-3 shadow-xl lg:hidden">
-          <div className="divide-y divide-slate-100">
+        <div className="max-h-[calc(100vh-108px)] overflow-y-auto border-b border-orange-200/80 bg-[#fffdfb] px-4 pb-6 pt-3 shadow-xl lg:hidden">
+          <div className="divide-y divide-orange-100">
             {PRIMARY_NAV_ITEMS.map((item) => {
               const hasDropdown = Boolean(item.columns?.length);
               const isExpanded = mobileAccordion === item.id;
@@ -883,7 +883,7 @@ export function Header() {
                       {item.columns?.map((col, idx) => (
                         <div key={idx}>
                           {col.heading ? (
-                            <p className="mb-1 flex items-center gap-1.5 text-xs font-bold text-[#1c5c96]">
+                            <p className="mb-1 flex items-center gap-1.5 text-xs font-bold text-[#d95600]">
                               {col.icon === "briefcase" ? (
                                 <Briefcase className="h-3.5 w-3.5 text-[#42a239]" />
                               ) : (
@@ -929,7 +929,7 @@ export function Header() {
             })}
           </div>
 
-          <div className="mt-4 border-t border-slate-200 pt-3">
+          <div className="mt-4 border-t border-orange-200/70 pt-3">
             <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
               Company &amp; Tools
             </p>
@@ -938,7 +938,7 @@ export function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="rounded-lg bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700"
+                  className="rounded-lg bg-orange-50/70 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-orange-100/70"
                 >
                   {link.label}
                 </Link>

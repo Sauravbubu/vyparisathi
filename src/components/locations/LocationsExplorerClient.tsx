@@ -95,7 +95,7 @@ export function LocationsExplorerClient() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 space-y-8">
       {/* Pincode lookup + filters card */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div className="rounded-2xl border border-orange-200/80 bg-white p-5 shadow-sm shadow-orange-100/50 sm:p-6">
         <div className="grid gap-5 lg:grid-cols-12 lg:items-end">
           {/* Pincode Lookup */}
           <form onSubmit={handlePincodeLookup} className="lg:col-span-5 space-y-1.5">
@@ -126,7 +126,7 @@ export function LocationsExplorerClient() {
                       setMatchedPinBranch(null);
                     }
                   }}
-                  className="w-full rounded-xl border border-slate-300 py-2.5 pl-9 pr-3 text-sm font-medium text-navy-900 placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
+                  className="w-full rounded-xl border border-orange-200/90 py-2.5 pl-9 pr-3 text-sm font-medium text-navy-900 placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
                 />
               </div>
               <button
@@ -158,7 +158,7 @@ export function LocationsExplorerClient() {
                 if (next !== "ALL") setByState(next);
                 setMatchedPinBranch(null);
               }}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-navy-900 focus:border-cobalt-600 focus:outline-none"
+              className="w-full rounded-xl border border-orange-200/90 bg-white px-3 py-2.5 text-sm font-medium text-navy-900 focus:border-cobalt-600 focus:outline-none"
             >
               <option value="ALL">All 20 States ({SERVICE_POINTS.length} Centers)</option>
               {STATE_COVERAGES.map((st) => (
@@ -185,7 +185,7 @@ export function LocationsExplorerClient() {
                 value={citySearch}
                 onChange={(e) => setCitySearch(e.target.value)}
                 placeholder="e.g. Bhubaneswar, Pune, Kochi..."
-                className="w-full rounded-xl border border-slate-300 py-2.5 pl-9 pr-8 text-sm text-navy-900 placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none"
+                className="w-full rounded-xl border border-orange-200/90 py-2.5 pl-9 pr-8 text-sm text-navy-900 placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none"
               />
               {citySearch ? (
                 <button
@@ -240,7 +240,7 @@ export function LocationsExplorerClient() {
             "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition",
             selectedState === "ALL"
               ? "border-navy-900 bg-navy-900 text-white"
-              : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+              : "border-orange-200/80 bg-white text-slate-700 hover:border-orange-300"
           )}
         >
           All States
@@ -258,7 +258,7 @@ export function LocationsExplorerClient() {
               "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition",
               selectedState === st.stateCode
                 ? "border-cobalt-600 bg-cobalt-600 text-white"
-                : "border-slate-200 bg-white text-slate-700 hover:border-cobalt-300"
+                : "border-orange-200/80 bg-white text-slate-700 hover:border-cobalt-300"
             )}
           >
             {st.stateName}
@@ -283,12 +283,12 @@ export function LocationsExplorerClient() {
                 "flex flex-col rounded-2xl border bg-white p-5 transition hover:shadow-md",
                 isMatched
                   ? "border-emerald-500 ring-2 ring-emerald-500/20"
-                  : "border-slate-200"
+                  : "border-orange-200/70"
               )}
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-700">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-orange-900 border border-orange-200/60">
                     {sp.city}, {sp.stateName}
                   </span>
                   {isMatched ? (
@@ -307,7 +307,7 @@ export function LocationsExplorerClient() {
                 {sp.address}
               </p>
 
-              <div className="mt-4 space-y-1.5 border-t border-slate-100 pt-3 text-xs text-slate-600">
+              <div className="mt-4 space-y-1.5 border-t border-orange-100 pt-3 text-xs text-slate-600">
                 <p>
                   <strong className="text-navy-900">Pincode Coverage:</strong>{" "}
                   {sp.pincodeCoverage}
@@ -345,7 +345,7 @@ export function LocationsExplorerClient() {
       </div>
 
       {filteredPoints.length === 0 ? (
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 px-6 py-12 text-center">
+        <div className="rounded-2xl border border-orange-200/70 bg-orange-50/60 px-6 py-12 text-center">
           <p className="font-heading text-base font-bold text-navy-900">
             No matching service point found for your filter.
           </p>

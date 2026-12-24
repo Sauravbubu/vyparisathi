@@ -22,7 +22,7 @@ export function PresenceShowcase() {
   const branches = getServicePointsByState(activeState.stateCode);
 
   return (
-    <section className="border-y border-slate-200 bg-slate-50 py-14 sm:py-20">
+    <section className="border-y border-orange-200/70 bg-gradient-to-b from-orange-50/90 to-[#FFF8F1] py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
@@ -60,13 +60,13 @@ export function PresenceShowcase() {
                     "group flex flex-col items-start rounded-xl border p-3 text-left transition",
                     selected
                       ? "border-cobalt-600 bg-cobalt-600 text-white shadow-md shadow-cobalt-600/20"
-                      : "border-slate-200 bg-white text-navy-900 hover:border-cobalt-300 hover:bg-cobalt-50/40"
+                      : "border-orange-200/70 bg-white text-navy-900 hover:border-cobalt-300 hover:bg-cobalt-50/50"
                   )}
                 >
                   <span
                     className={cn(
                       "text-[10px] font-bold uppercase tracking-wider",
-                      selected ? "text-cobalt-100" : "text-slate-400"
+                      selected ? "text-orange-100" : "text-slate-400"
                     )}
                   >
                     {st.region}
@@ -77,13 +77,13 @@ export function PresenceShowcase() {
                   <span
                     className={cn(
                       "mt-1 inline-flex items-center gap-1 text-[11px] font-medium",
-                      selected ? "text-emerald-200" : "text-emerald-700"
+                      selected ? "text-white" : "text-emerald-700"
                     )}
                   >
                     <span
                       className={cn(
                         "h-1.5 w-1.5 rounded-full",
-                        selected ? "bg-emerald-300" : "bg-emerald-500"
+                        selected ? "bg-white" : "bg-emerald-500"
                       )}
                     />
                     {st.activeCenters} {st.activeCenters === 1 ? "center" : "centers"}
@@ -95,7 +95,7 @@ export function PresenceShowcase() {
 
           {/* Active State Branches Preview Panel */}
           <div className="lg:col-span-4">
-            <div className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="flex h-full flex-col rounded-2xl border border-orange-200/80 bg-white p-5 shadow-sm shadow-orange-100/50">
               <div className="relative mb-4 aspect-[16/9] w-full overflow-hidden rounded-xl border border-navy-800 bg-navy-900">
                 <img
                   src="/images/india-phygital-network.jpg"
@@ -110,7 +110,7 @@ export function PresenceShowcase() {
                 </span>
               </div>
 
-              <div className="border-b border-slate-100 pb-3.5">
+              <div className="border-b border-orange-100 pb-3.5">
                 <p className="text-xs font-bold text-cobalt-600">
                   {activeState.greeting}
                 </p>
@@ -126,7 +126,7 @@ export function PresenceShowcase() {
                 {branches.map((br) => (
                   <div
                     key={br.id}
-                    className="rounded-xl border border-slate-100 bg-slate-50 p-3.5"
+                    className="rounded-xl border border-orange-100 bg-orange-50/60 p-3.5"
                   >
                     <p className="font-heading text-sm font-bold text-navy-900">
                       {br.name}
@@ -147,7 +147,7 @@ export function PresenceShowcase() {
                       </a>
                       <a
                         href={`tel:${br.phone}`}
-                        className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-navy-900 hover:bg-slate-100"
+                        className="inline-flex items-center justify-center gap-1 rounded-lg border border-orange-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-navy-900 hover:bg-orange-50"
                       >
                         <Phone className="h-3.5 w-3.5" />
                         Call

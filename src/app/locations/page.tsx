@@ -36,7 +36,7 @@ export default function LocationsPage() {
   const locationsSchema = buildLocationsSchema(SERVICE_POINTS);
 
   return (
-    <div className="min-h-[70vh] bg-slate-50">
+    <div className="min-h-[70vh] bg-[#FFF8F1]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
@@ -45,7 +45,7 @@ export default function LocationsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(locationsSchema) }}
       />
-      <section className="border-b border-slate-200 bg-white py-10 sm:py-12">
+      <section className="border-b border-orange-200/70 bg-gradient-to-b from-orange-50/90 to-[#FFFDFB] py-10 sm:py-12">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8">
           <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">

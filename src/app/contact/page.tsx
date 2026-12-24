@@ -24,12 +24,12 @@ export default function ContactPage() {
   ]);
 
   return (
-    <div className="bg-slate-50 min-h-[70vh]">
+    <div className="bg-[#FFF8F1] min-h-[70vh]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <section className="border-b border-slate-200 bg-white py-10 sm:py-12">
+      <section className="border-b border-orange-200/70 bg-gradient-to-b from-orange-50/90 to-[#FFFDFB] py-10 sm:py-12">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8">
           <div className="lg:col-span-7">
             <span className="text-xs font-bold uppercase tracking-wider text-cobalt-600">
@@ -43,7 +43,7 @@ export default function ContactPage() {
             </p>
           </div>
           <div className="lg:col-span-5">
-            <div className="aspect-[3/2] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div className="aspect-[3/2] overflow-hidden rounded-2xl border border-orange-200/80 bg-white shadow-sm shadow-orange-100/50">
               <img
                 src="/images/contact-local-desk.jpg"
                 alt="Welcoming local Indian business compliance service desk with a relationship manager"

@@ -9,7 +9,7 @@ export function TestimonialsFaq() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <section className="bg-slate-50 py-14 sm:py-20">
+    <section className="border-t border-orange-200/60 bg-orange-50/70 py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Testimonials */}
         <div className="max-w-2xl">
@@ -25,7 +25,7 @@ export function TestimonialsFaq() {
           {TESTIMONIALS.map((item) => (
             <div
               key={item.id}
-              className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
+              className="flex flex-col rounded-2xl border border-orange-200/70 bg-white p-5 shadow-xs shadow-orange-100/50"
             >
               <div className="flex items-center justify-between">
                 <div className="flex gap-0.5 text-amber-400">
@@ -40,7 +40,7 @@ export function TestimonialsFaq() {
               <p className="mt-3.5 flex-1 text-sm leading-relaxed text-slate-700">
                 &ldquo;{item.quote}&rdquo;
               </p>
-              <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+              <div className="mt-4 flex items-center justify-between border-t border-orange-100 pt-3">
                 <div>
                   <p className="text-sm font-bold text-navy-900">{item.name}</p>
                   <p className="text-xs text-slate-500">
@@ -76,7 +76,7 @@ export function TestimonialsFaq() {
               return (
                 <div
                   key={faq.question}
-                  className="overflow-hidden rounded-2xl border border-slate-200 bg-white"
+                  className="overflow-hidden rounded-2xl border border-orange-200/70 bg-white"
                 >
                   <button
                     type="button"
@@ -95,7 +95,7 @@ export function TestimonialsFaq() {
                     />
                   </button>
                   {isOpen ? (
-                    <div className="border-t border-slate-100 px-5 pb-4 pt-3 text-sm leading-relaxed text-slate-600">
+                    <div className="border-t border-orange-100 px-5 pb-4 pt-3 text-sm leading-relaxed text-slate-600">
                       {faq.answer}
                     </div>
                   ) : null}

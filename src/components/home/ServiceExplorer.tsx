@@ -32,7 +32,7 @@ export function ServiceExplorer() {
   );
 
   return (
-    <section id="services" className="bg-white py-14 sm:py-20">
+    <section id="services" className="bg-[#FFFDFB] py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
@@ -48,7 +48,7 @@ export function ServiceExplorer() {
           </div>
           <Link
             href="/services"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 transition hover:border-cobalt-600 hover:text-cobalt-700"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-orange-200 bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 transition hover:border-cobalt-600 hover:text-cobalt-700"
           >
             Open Full Directory
             <ArrowRight className="h-4 w-4" />
@@ -82,8 +82,8 @@ export function ServiceExplorer() {
                   className={cn(
                     "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition sm:text-sm",
                     active
-                      ? "border-navy-900 bg-navy-900 text-white shadow-sm"
-                      : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-white hover:text-navy-900"
+                      ? "border-cobalt-600 bg-cobalt-600 text-white shadow-sm shadow-orange-500/20"
+                      : "border-orange-200/80 bg-orange-50/70 text-slate-700 hover:border-orange-300 hover:bg-orange-100/70 hover:text-navy-900"
                   )}
                 >
                   <span>{cat.id === "all" ? "ALL" : cat.shortLabel}</span>
@@ -92,7 +92,7 @@ export function ServiceExplorer() {
                       "rounded-full px-1.5 py-0.5 text-[10px] font-bold",
                       active
                         ? "bg-white/20 text-white"
-                        : "bg-slate-200/80 text-slate-600"
+                        : "bg-orange-200/60 text-orange-950"
                     )}
                   >
                     {count}
@@ -116,7 +116,7 @@ export function ServiceExplorer() {
             <button
               type="button"
               onClick={() => setShowAllInDefault(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-50 px-5 py-2.5 text-sm font-semibold text-navy-900 transition hover:border-cobalt-600 hover:bg-white hover:text-cobalt-700"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-orange-200 bg-orange-50/70 px-5 py-2.5 text-sm font-semibold text-navy-900 transition hover:border-cobalt-600 hover:bg-white hover:text-cobalt-700"
             >
               Show All {SERVICES.length} Services
               <ChevronDown className="h-4 w-4" />

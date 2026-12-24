@@ -18,12 +18,12 @@ export default function PrivacyPolicyPage() {
   ]);
 
   return (
-    <div className="bg-white">
+    <div className="bg-[#FFFDFB]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <section className="border-b border-slate-200 bg-slate-50 py-10 sm:py-12">
+      <section className="border-b border-orange-200/70 bg-gradient-to-b from-orange-50/90 to-[#FFFBF5] py-10 sm:py-12">
         <div className="mx-auto grid max-w-4xl gap-6 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8">
           <div className="lg:col-span-8">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800 border border-emerald-200">
@@ -38,7 +38,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </div>
           <div className="lg:col-span-4">
-            <div className="aspect-[3/2] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+            <div className="aspect-[3/2] overflow-hidden rounded-2xl border border-orange-200/80 bg-white shadow-xs">
               <img
                 src="/images/privacy-dpdp-shield.jpg"
                 alt="Geometric security shield illustration with emerald padlock core representing Aadhaar masking and DPDP privacy"
@@ -110,7 +110,7 @@ export default function PrivacyPolicyPage() {
           </p>
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-1.5">
+        <section className="rounded-2xl border border-orange-200/70 bg-orange-50/60 p-5 space-y-1.5">
           <h2 className="font-heading text-lg font-bold text-navy-900">
             5. Grievance Officer Contact
           </h2>

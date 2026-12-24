@@ -57,7 +57,7 @@ export function ContactClient() {
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Left: Nearest Center Finder + HQ info */}
         <div className="space-y-6 lg:col-span-5">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="rounded-2xl border border-orange-200/80 bg-white p-6 shadow-sm shadow-orange-100/50">
             <h2 className="font-heading text-lg font-bold text-navy-900">
               Pincode Nearest Center Finder
             </h2>
@@ -77,7 +77,7 @@ export function ContactClient() {
                     setByPincode(clean);
                   }
                 }}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-navy-900 placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
+                className="w-full rounded-xl border border-orange-200/90 px-3.5 py-2.5 text-sm font-medium text-navy-900 placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
               />
             </div>
 
@@ -105,7 +105,7 @@ export function ContactClient() {
           </div>
 
           {/* Corporate HQ card */}
-          <div className="rounded-2xl border border-slate-200 bg-navy-900 p-6 text-slate-300">
+          <div className="rounded-2xl border border-orange-200/50 bg-navy-900 p-6 text-slate-300">
             <h2 className="font-heading text-lg font-bold text-white">
               Corporate Headquarters
             </h2>
@@ -136,7 +136,7 @@ export function ContactClient() {
 
         {/* Right: Callback Request Form */}
         <div className="lg:col-span-7">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <div className="rounded-2xl border border-orange-200/80 bg-white p-6 shadow-sm shadow-orange-100/50 sm:p-8">
             <h2 className="font-heading text-2xl font-bold text-navy-900">
               Request a Callback from Our Local Desk
             </h2>
@@ -193,7 +193,7 @@ export function ContactClient() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name"
-                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
+                      className="w-full rounded-xl border border-orange-200/90 px-3.5 py-2.5 text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
                     />
                   </div>
                   <div>
@@ -210,7 +210,7 @@ export function ContactClient() {
                       value={mobile}
                       onChange={(e) => setMobile(sanitizeDigits(e.target.value, 10))}
                       placeholder="9876543210"
-                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
+                      className="w-full rounded-xl border border-orange-200/90 px-3.5 py-2.5 text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
                     />
                   </div>
                 </div>
@@ -226,7 +226,7 @@ export function ContactClient() {
                     id="contact-topic"
                     value={topic}
                     onChange={(e) => setTopic(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
+                    className="w-full rounded-xl border border-orange-200/90 bg-white px-3.5 py-2.5 text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
                   >
                     <option>GST / Tax Registration</option>
                     <option>Company / LLP / OPC Incorporation</option>
@@ -252,7 +252,7 @@ export function ContactClient() {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Share any timeline, notice deadline, or business structure question..."
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
+                    className="w-full rounded-xl border border-orange-200/90 px-3.5 py-2.5 text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
                   />
                 </div>
 

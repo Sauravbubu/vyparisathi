@@ -36,13 +36,13 @@ const PILLARS = [
 
 export function WhyChooseUs() {
   return (
-    <section className="border-y border-slate-200 bg-navy-900 py-14 text-white sm:py-20">
+    <section className="border-y border-orange-200/60 bg-navy-900 py-14 text-white sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Metrics bar */}
         <div className="grid grid-cols-2 gap-4 rounded-2xl border border-navy-800 bg-navy-950/60 p-6 sm:grid-cols-4 sm:gap-6">
           {BRAND_CONFIG.trustStats.map((stat) => (
             <div key={stat.label} className="text-center sm:text-left">
-              <p className="font-heading text-2xl font-extrabold text-emerald-400 sm:text-4xl">
+              <p className="font-heading text-2xl font-extrabold text-orange-400 sm:text-4xl">
                 {stat.value}
               </p>
               <p className="mt-1 text-sm font-bold text-white">{stat.label}</p>

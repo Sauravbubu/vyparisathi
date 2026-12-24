@@ -82,7 +82,7 @@ export default function McaNameSearchPage() {
   const faqSchema = buildFaqSchema(MCA_FAQS);
 
   return (
-    <div className="bg-white">
+    <div className="bg-[#FFFDFB]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(mcaToolSchema) }}
@@ -96,7 +96,7 @@ export default function McaNameSearchPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <section className="border-b border-slate-200 bg-slate-50 py-10 sm:py-14">
+      <section className="border-b border-orange-200/70 bg-gradient-to-b from-orange-50/90 to-[#FFFBF5] py-10 sm:py-14">
         <div className="mx-auto grid max-w-5xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8">
           <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-cobalt-200 bg-cobalt-50 px-3 py-1 text-xs font-semibold text-cobalt-700">
@@ -111,7 +111,7 @@ export default function McaNameSearchPage() {
             </p>
           </div>
           <div className="lg:col-span-5">
-            <div className="aspect-[3/2] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div className="aspect-[3/2] overflow-hidden rounded-2xl border border-orange-200/80 bg-white shadow-sm shadow-orange-100/50">
               <img
                 src="/images/mca-tool-hero.jpg"
                 alt="Editorial illustration of a cobalt magnifying glass inspecting company registry cards with emerald checkmarks"
@@ -139,7 +139,7 @@ export default function McaNameSearchPage() {
             {NAMING_RULES.map((rule) => (
               <div
                 key={rule.title}
-                className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5"
+                className="rounded-2xl border border-orange-200/70 bg-orange-50/50 p-5"
               >
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
@@ -166,7 +166,7 @@ export default function McaNameSearchPage() {
             {MCA_FAQS.map((faq) => (
               <div
                 key={faq.question}
-                className="rounded-2xl border border-slate-200 bg-white p-5"
+                className="rounded-2xl border border-orange-200/70 bg-white p-5"
               >
                 <h3 className="font-heading text-sm font-bold text-navy-900 sm:text-base">
                   {faq.question}
