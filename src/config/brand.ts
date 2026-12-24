@@ -16,25 +16,25 @@ export const BRAND_CONFIG = {
     "VyapariSathi",
     "Vyapari Sathi India",
     "Byapari Sathi",
-    "vyparisathi.com",
-    "vyparisathi.in",
+    "vyaparisathi.com",
+    "vyaparisathi.in",
   ],
   legalName: "Vyapari Sathi Advisory Services Pvt. Ltd.",
-  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://vyparisathi.com").replace(
+  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://vyaparisathi.com").replace(
     /\/+$/,
     ""
   ),
-  alternateSiteUrl: "https://vyparisathi.in",
+  alternateSiteUrl: "https://vyaparisathi.in",
   tagline: "Digital Speed. Local Physical Trust.",
   seoTitle:
     "Vyapari Sathi — GST Registration, Company Incorporation, ITR & Legal Compliance in India",
   usp: "Physical Service Point Presence Across 20+ States in India",
   shortUsp: "20+ States Physical Presence",
   description:
-    "Vyapari Sathi (vyparisathi.com) is India's phygital GST registration, Private Limited company incorporation, ITR filing, Trademark & FSSAI compliance platform across 20+ states.",
+    "Vyapari Sathi (vyaparisathi.com) is India's phygital GST registration, Private Limited company incorporation, ITR filing, Trademark & FSSAI compliance platform across 20+ states.",
   defaultWhatsapp: process.env.NEXT_PUBLIC_DEFAULT_WHATSAPP || "919876543210",
-  supportEmail: "help@vyparisathi.com",
-  grievanceEmail: "privacy@vyparisathi.com",
+  supportEmail: "help@vyaparisathi.com",
+  grievanceEmail: "privacy@vyaparisathi.com",
   supportPhone: "+91 1800-120-4590",
   timings: "Mon – Sat, 9:30 AM – 7:00 PM IST",
   hqAddress:

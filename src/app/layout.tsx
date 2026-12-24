@@ -25,8 +25,8 @@ export const metadata: Metadata = {
   keywords: [
     "Vyapari Sathi",
     "VyapariSathi",
-    "vyparisathi.com",
-    "vyparisathi.in",
+    "vyaparisathi.com",
+    "vyaparisathi.in",
     "Byapari Sathi",
     "GST Registration Online India",
     "Private Limited Company Registration",

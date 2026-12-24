@@ -19,8 +19,8 @@ export const metadata: Metadata = buildPageMetadata({
   keywords: [
     "Vyapari Sathi",
     "VyapariSathi",
-    "vyparisathi.com",
-    "vyparisathi.in",
+    "vyaparisathi.com",
+    "vyaparisathi.in",
     "GST Registration India",
     "Company Registration India",
     "ITR Filing Online",

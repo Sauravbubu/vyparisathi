@@ -52,7 +52,7 @@ export function SeoCoverageBand() {
           <div className="lg:col-span-5">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-cobalt-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-cobalt-700 border border-cobalt-200">
               <ShieldCheck className="h-3.5 w-3.5" />
-              Official Website · vyparisathi.com
+              Official Website · vyaparisathi.com
             </span>
             <h2
               id="seo-overview-heading"
@@ -65,8 +65,8 @@ export function SeoCoverageBand() {
             <p>
               <strong className="text-navy-900">{BRAND_CONFIG.name}</strong> (also searched as{" "}
               <strong className="text-navy-900">VyapariSathi</strong>, available at{" "}
-              <span className="font-semibold text-navy-900">vyparisathi.com</span> and{" "}
-              <span className="font-semibold text-navy-900">vyparisathi.in</span>) is a
+              <span className="font-semibold text-navy-900">vyaparisathi.com</span> and{" "}
+              <span className="font-semibold text-navy-900">vyaparisathi.in</span>) is a
               phygital legal compliance, taxation, and business registration platform serving
               entrepreneurs, startups, traders, and MSMEs across India.
             </p>

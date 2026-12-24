@@ -23,7 +23,7 @@ import {
 } from "@/services/locationService";
 import { isValidPincode, sanitizeDigits } from "@/lib/utils";
 
-const STORAGE_KEY = "vyparisathi_location_v1";
+const STORAGE_KEY = "vyaparisathi_location_v1";
 
 interface StoredLocation {
   stateCode: string;
