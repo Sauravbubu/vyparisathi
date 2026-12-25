@@ -8,6 +8,7 @@ const QUICK_SERVICE_GROUPS = [
   {
     heading: "Tax, GST & Accounting",
     links: [
+      { label: "GST Registration in Bhubaneswar & Odisha", href: "/services/gst-registration-bhubaneswar" },
       { label: "New GST Registration Online", href: "/services/new-gst-registration" },
       { label: "Monthly GST Return Filing (GSTR-1 & 3B)", href: "/services/gst-return-filing" },
       { label: "Income Tax Return (ITR) Filing", href: "/services/itr-filing" },
@@ -19,6 +20,7 @@ const QUICK_SERVICE_GROUPS = [
   {
     heading: "Company & Business Setup",
     links: [
+      { label: "Pvt Ltd Company Registration in Odisha", href: "/services/private-limited-company-registration-odisha" },
       { label: "Private Limited Company Registration", href: "/services/private-limited-company-registration" },
       { label: "LLP Registration Online", href: "/services/llp-registration" },
       { label: "One Person Company (OPC) Setup", href: "/services/one-person-company-registration" },
@@ -30,6 +32,7 @@ const QUICK_SERVICE_GROUPS = [
   {
     heading: "Licenses, Trademark & Growth",
     links: [
+      { label: "Trademark Registration Online India", href: "/services/trademark-registration-india" },
       { label: "Trademark Search & Registration", href: "/services/trademark-search-registration" },
       { label: "FSSAI Food License (Basic / State / Central)", href: "/services/fssai-food-license" },
       { label: "Udyam / MSME Registration Online", href: "/services/udyam-msme-registration" },
@@ -64,11 +67,11 @@ export function SeoCoverageBand() {
           <div className="lg:col-span-7 space-y-3 text-sm leading-relaxed text-slate-600">
             <p>
               <strong className="text-navy-900">{BRAND_CONFIG.name}</strong> (also searched as{" "}
-              <strong className="text-navy-900">VyapariSathi</strong>, available at{" "}
-              <span className="font-semibold text-navy-900">vyaparisathi.com</span> and{" "}
-              <span className="font-semibold text-navy-900">vyaparisathi.in</span>) is a
+              <strong className="text-navy-900">VyapariSathi</strong> or{" "}
+              <strong className="text-navy-900">Vyapar Sathi</strong>, official website{" "}
+              <span className="font-semibold text-navy-900">vyaparisathi.com</span>) is a
               phygital legal compliance, taxation, and business registration platform serving
-              entrepreneurs, startups, traders, and MSMEs across India.
+              entrepreneurs, startups, traders, and MSMEs in Odisha and across India.
             </p>
             <p>
               By combining CA/CS-led digital filing speed with{" "}
@@ -123,7 +126,7 @@ export function SeoCoverageBand() {
             {STATE_COVERAGES.map((st) => (
               <Link
                 key={st.stateCode}
-                href={`/locations?state=${st.stateCode}`}
+                href={st.stateCode === "OD" ? "/locations/odisha" : `/locations?state=${st.stateCode}`}
                 className="rounded-full border border-orange-200/70 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-cobalt-300 hover:bg-cobalt-50 hover:text-cobalt-800"
               >
                 {BRAND_CONFIG.name} {st.stateName}

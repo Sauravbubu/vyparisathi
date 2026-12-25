@@ -1,0 +1,9 @@
+# Cloudflare Pages 301 Domain Canonicalization
+# Enforce https://vyaparisathi.com as the single canonical origin
+http://vyaparisathi.com/* https://vyaparisathi.com/:splat 301!
+https://www.vyaparisathi.com/* https://vyaparisathi.com/:splat 301!
+http://www.vyaparisathi.com/* https://vyaparisathi.com/:splat 301!
+https://vyaparisathi.in/* https://vyaparisathi.com/:splat 301!
+http://vyaparisathi.in/* https://vyaparisathi.com/:splat 301!
+https://www.vyaparisathi.in/* https://vyaparisathi.com/:splat 301!
+http://www.vyaparisathi.in/* https://vyaparisathi.com/:splat 301!

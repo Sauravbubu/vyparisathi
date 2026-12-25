@@ -13,18 +13,22 @@ import { TestimonialsFaq } from "@/components/home/TestimonialsFaq";
 import { SeoCoverageBand } from "@/components/home/SeoCoverageBand";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: `${BRAND_CONFIG.name} — GST Registration, Company Registration, ITR & Legal Compliance in India`,
+  title:
+    "Vyapari Sathi — GST Registration, Company Incorporation & Tax Compliance in India",
   description: BRAND_CONFIG.description,
   path: "/",
+  absoluteTitle: true,
   keywords: [
     "Vyapari Sathi",
     "VyapariSathi",
+    "Vyapar Sathi",
     "vyaparisathi.com",
-    "vyaparisathi.in",
+    "GST Registration Bhubaneswar",
     "GST Registration India",
+    "Company Registration Odisha",
     "Company Registration India",
     "ITR Filing Online",
-    "Trademark Registration",
+    "Trademark Registration India",
     "FSSAI License",
     "Udyam MSME Registration",
   ],

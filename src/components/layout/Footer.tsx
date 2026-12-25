@@ -163,7 +163,7 @@ export function Footer() {
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span>© {new Date().getFullYear()} {BRAND_CONFIG.legalName}</span>
             <span className="hidden sm:inline text-navy-700">|</span>
-            <span>vyaparisathi.com &amp; vyaparisathi.in</span>
+            <span>Official Website: vyaparisathi.com</span>
             <span className="hidden sm:inline text-navy-700">|</span>
             <span>CIN: {BRAND_CONFIG.cinPlaceholder}</span>
           </div>

@@ -14,20 +14,17 @@ export const BRAND_CONFIG = {
   shortName: "Vyapari Sathi",
   alternateNames: [
     "VyapariSathi",
-    "Vyapari Sathi India",
-    "Byapari Sathi",
-    "vyaparisathi.com",
-    "vyaparisathi.in",
+    "Vyapari Sathi Advisory Services",
+    "Vyapar Sathi",
   ],
   legalName: "Vyapari Sathi Advisory Services Pvt. Ltd.",
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://vyaparisathi.com").replace(
     /\/+$/,
     ""
   ),
-  alternateSiteUrl: "https://vyaparisathi.in",
   tagline: "Aap business badhaiye. Paperwork hamare saath chhodiye.",
   seoTitle:
-    "Vyapari Sathi — GST Registration, Company Incorporation, ITR & Legal Compliance in India",
+    "Vyapari Sathi — GST Registration, Company Incorporation & Tax Compliance in India",
   usp: "Physical Service Point Presence Across 20+ States in India",
   shortUsp: "20+ States Physical Presence",
   description:
@@ -78,8 +75,11 @@ export const BRAND_CONFIG = {
     { label: "FSSAI", query: "FSSAI" },
     { label: "MSME", query: "Udyam" },
   ],
+  // Placeholder official profile URLs — replace with live URLs once created
   social: {
-    linkedin: "https://linkedin.com",
-    twitter: "https://x.com",
+    linkedin: "https://www.linkedin.com/company/vyapari-sathi",
+    instagram: "https://www.instagram.com/vyaparisathi",
+    googleBusinessProfile: "https://g.page/r/vyapari-sathi-bhubaneswar",
+    twitter: "https://x.com/vyaparisathi",
   },
 } as const;

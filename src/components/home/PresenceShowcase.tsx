@@ -158,10 +158,12 @@ export function PresenceShowcase() {
               </div>
 
               <Link
-                href={`/locations?state=${activeState.stateCode}`}
+                href={activeState.stateCode === "OD" ? "/locations/odisha" : `/locations?state=${activeState.stateCode}`}
                 className="mt-4 inline-flex items-center justify-center gap-1 text-xs font-semibold text-cobalt-600 hover:text-cobalt-800"
               >
-                View all pincodes covered in {activeState.stateName}
+                {activeState.stateCode === "OD"
+                  ? "Explore Odisha Hubs (Bhubaneswar, Cuttack & Rourkela)"
+                  : `View all pincodes covered in ${activeState.stateName}`}
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>

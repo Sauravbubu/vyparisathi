@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BRAND_CONFIG } from "@/config/brand";
 import {
+  buildBhubaneswarHqSchema,
   buildOrganizationSchema,
   buildWebsiteSchema,
   absoluteUrl,
@@ -25,11 +26,12 @@ export const metadata: Metadata = {
   keywords: [
     "Vyapari Sathi",
     "VyapariSathi",
+    "Vyapar Sathi",
     "vyaparisathi.com",
-    "vyaparisathi.in",
-    "Byapari Sathi",
+    "Vyapari Sathi Advisory Services",
     "GST Registration Online India",
-    "Private Limited Company Registration",
+    "GST Registration Bhubaneswar",
+    "Private Limited Company Registration Odisha",
     "LLP Registration India",
     "ITR Filing Online India",
     "TDS Return Filing",
@@ -44,7 +46,7 @@ export const metadata: Metadata = {
   creator: BRAND_CONFIG.name,
   publisher: BRAND_CONFIG.legalName,
   alternates: {
-    canonical: "/",
+    canonical: `${BRAND_CONFIG.siteUrl}/`,
   },
   openGraph: {
     type: "website",
@@ -91,6 +93,7 @@ export default function RootLayout({
 }>) {
   const organizationSchema = buildOrganizationSchema();
   const websiteSchema = buildWebsiteSchema();
+  const bhubaneswarHqSchema = buildBhubaneswarHqSchema();
 
   return (
     <html lang="en-IN">
@@ -115,6 +118,12 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(websiteSchema),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(bhubaneswarHqSchema),
           }}
         />
       </head>

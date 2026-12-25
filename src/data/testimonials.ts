@@ -121,4 +121,9 @@ export const GENERAL_FAQS: GeneralFaq[] = [
     answer:
       "Prices displayed on service cards represent our transparent starting professional fee. Applicable government fees, state stamp duties, or DSC charges (if required) are clearly itemized by your local expert before you approve proceeding.",
   },
+  {
+    question: "What is the official website of Vyapari Sathi?",
+    answer:
+      "The official website of Vyapari Sathi (also searched as VyapariSathi or Vyapar Sathi) is https://vyaparisathi.com. Our corporate headquarters is at Unit 402, Trade Tower, Saheed Nagar, Bhubaneswar, Odisha 751007, with 35+ local service points across 20+ Indian states.",
+  },
 ];

@@ -25,6 +25,7 @@ export interface PageMetadataInput {
   path: string;
   keywords?: string[];
   image?: string;
+  absoluteTitle?: boolean;
 }
 
 export function buildPageMetadata({
@@ -33,12 +34,15 @@ export function buildPageMetadata({
   path,
   keywords,
   image = "/images/hero-phygital-office.jpg",
+  absoluteTitle = false,
 }: PageMetadataInput): Metadata {
   const canonicalUrl = absoluteUrl(path);
   const ogImageUrl = absoluteUrl(image);
+  const useAbsolute =
+    absoluteTitle || title.toLowerCase().startsWith("vyapari sathi");
 
   return {
-    title,
+    title: useAbsolute ? { absolute: title } : title,
     description,
     keywords,
     alternates: {
@@ -72,7 +76,7 @@ export function buildPageMetadata({
 export function buildOrganizationSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": ["Organization", "ProfessionalService"],
+    "@type": "Organization",
     "@id": `${BRAND_CONFIG.siteUrl}/#organization`,
     name: BRAND_CONFIG.name,
     alternateName: [...BRAND_CONFIG.alternateNames],
@@ -83,7 +87,6 @@ export function buildOrganizationSchema() {
     description: BRAND_CONFIG.description,
     telephone: BRAND_CONFIG.supportPhone,
     email: BRAND_CONFIG.supportEmail,
-    priceRange: "₹₹",
     address: {
       "@type": "PostalAddress",
       streetAddress: "Unit 402, Trade Tower, Saheed Nagar",
@@ -122,6 +125,67 @@ export function buildOrganizationSchema() {
         ],
       },
     ],
+    // Replace placeholder URLs in src/config/brand.ts once social/GBP profiles are verified
+    sameAs: [
+      BRAND_CONFIG.social.linkedin,
+      BRAND_CONFIG.social.instagram,
+      BRAND_CONFIG.social.googleBusinessProfile,
+      BRAND_CONFIG.social.twitter,
+    ],
+  };
+}
+
+export function buildBhubaneswarHqSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": ["ProfessionalService", "LocalBusiness"],
+    "@id": `${BRAND_CONFIG.siteUrl}/#bhubaneswar-hq`,
+    name: `${BRAND_CONFIG.name} — Bhubaneswar HQ`,
+    alternateName: [...BRAND_CONFIG.alternateNames],
+    url: absoluteUrl("/locations/odisha"),
+    image: absoluteUrl("/images/hero-phygital-office.jpg"),
+    logo: absoluteUrl("/images/logo-square.png"),
+    telephone: BRAND_CONFIG.supportPhone,
+    email: BRAND_CONFIG.supportEmail,
+    priceRange: "₹₹",
+    parentOrganization: {
+      "@id": `${BRAND_CONFIG.siteUrl}/#organization`,
+    },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Unit 402, Trade Tower, Saheed Nagar",
+      addressLocality: "Bhubaneswar",
+      addressRegion: "Odisha",
+      postalCode: "751007",
+      addressCountry: "IN",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 20.2961,
+      longitude: 85.8245,
+    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
+        opens: "09:30",
+        closes: "19:00",
+      },
+    ],
+    areaServed: [
+      { "@type": "City", name: "Bhubaneswar" },
+      { "@type": "City", name: "Cuttack" },
+      { "@type": "City", name: "Rourkela" },
+      { "@type": "State", name: "Odisha" },
+      { "@type": "Country", name: "India" },
+    ],
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: "4.9",
@@ -129,11 +193,6 @@ export function buildOrganizationSchema() {
       bestRating: "5",
       worstRating: "1",
     },
-    sameAs: [
-      BRAND_CONFIG.alternateSiteUrl,
-      BRAND_CONFIG.social.linkedin,
-      BRAND_CONFIG.social.twitter,
-    ],
   };
 }
 
@@ -143,7 +202,7 @@ export function buildWebsiteSchema() {
     "@type": "WebSite",
     "@id": `${BRAND_CONFIG.siteUrl}/#website`,
     name: BRAND_CONFIG.name,
-    alternateName: "VyapariSathi",
+    alternateName: ["VyapariSathi", "Vyapar Sathi"],
     url: BRAND_CONFIG.siteUrl,
     inLanguage: "en-IN",
     publisher: {
