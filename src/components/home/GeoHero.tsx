@@ -22,7 +22,6 @@ import { buildBranchDirectWhatsAppUrl } from "@/lib/whatsapp";
 export function GeoHero() {
   const {
     greeting,
-    greetingSubtext,
     stateName,
     city,
     pincode,
@@ -84,16 +83,17 @@ export function GeoHero() {
                 {greeting}
               </p>
               <h1 className="mt-1.5 font-heading text-3xl font-extrabold leading-[1.12] tracking-tight text-navy-900 sm:text-5xl">
-                {BRAND_CONFIG.name}: Business Registration, GST &amp; Tax in India —{" "}
-                <span className="text-cobalt-600">Digital Speed</span>,{" "}
-                <span className="underline decoration-emerald-500/40 decoration-4 underline-offset-4">
-                  Local Trust.
+                Aap business badhaiye.{" "}
+                <span className="text-cobalt-600">
+                  Paperwork hamare saath chhodiye.
                 </span>
               </h1>
             </motion.div>
 
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-              {greetingSubtext} Private Limited, LLP, GST, ITR, Trademark, and FSSAI compliance across 20+ Indian states — verify 3 quick details and connect directly with your nearest expert on WhatsApp.
+              {isLocalized
+                ? `Registration, GST, ITR, FSSAI, or Trademark — fast online filing backed by trusted local offices in ${stateName} and 20+ Indian states.`
+                : "Registration, GST, ITR, FSSAI, or Trademark — fast online filing backed by trusted local offices in 20+ Indian states."}
             </p>
 
             {/* Predictive Services Search Bar */}

@@ -25,7 +25,7 @@ export const BRAND_CONFIG = {
     ""
   ),
   alternateSiteUrl: "https://vyaparisathi.in",
-  tagline: "Digital Speed. Local Physical Trust.",
+  tagline: "Aap business badhaiye. Paperwork hamare saath chhodiye.",
   seoTitle:
     "Vyapari Sathi — GST Registration, Company Incorporation, ITR & Legal Compliance in India",
   usp: "Physical Service Point Presence Across 20+ States in India",
