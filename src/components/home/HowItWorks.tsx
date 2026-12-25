@@ -12,9 +12,9 @@ const STEPS = [
   },
   {
     step: "02",
-    title: "Verify 3 Quick Details",
+    title: "Share Quick Details",
     description:
-      "Confirm Mobile (OTP), 6-digit Pincode (to match your nearest state office), and masked Aadhaar for KYC readiness. Zero payment screen.",
+      "Enter your Name, Mobile, and 6-digit Pincode (plus optional masked Aadhaar for KYC readiness) — instant routing, zero payment screen.",
     icon: ShieldCheck,
     accent: "bg-orange-100/70 text-navy-900 border-orange-200",
   },

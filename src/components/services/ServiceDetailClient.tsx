@@ -292,7 +292,7 @@ export function ServiceDetailClient({
                   Start on WhatsApp
                 </h2>
                 <p className="mt-0.5 text-xs text-slate-300">
-                  Verify 3 quick details — no payment required upfront.
+                  Fill in your quick details — redirects straight to WhatsApp.
                 </p>
               </div>
               <div className="p-5">

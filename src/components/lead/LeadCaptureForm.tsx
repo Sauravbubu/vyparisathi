@@ -1,10 +1,9 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   CheckCircle2,
   ExternalLink,
-  Loader2,
   Lock,
   MapPin,
   MessageCircle,
@@ -12,10 +11,10 @@ import {
   ShieldCheck,
   Smartphone,
   Sparkles,
+  User,
 } from "lucide-react";
 import { useLocation } from "@/context/LocationContext";
 import { findNearestServicePoint } from "@/services/locationService";
-import { DEV_MOCK_OTP, sendOtp, verifyOtp } from "@/services/otpService";
 import {
   formatAadhaar,
   getAadhaarLast4,
@@ -29,6 +28,7 @@ import {
 import {
   buildLeadWhatsAppMessage,
   buildWhatsAppUrl,
+  openWhatsAppRedirect,
 } from "@/lib/whatsapp";
 
 export interface LeadCaptureFormProps {
@@ -50,54 +50,21 @@ export function LeadCaptureForm({
 }: LeadCaptureFormProps) {
   const { pincode: ctxPincode, setByPincode } = useLocation();
 
-  // Field 1: Mobile + OTP
+  const [fullName, setFullName] = useState("");
   const [mobile, setMobile] = useState("");
-  const [otpSent, setOtpSent] = useState(false);
-  const [otpCode, setOtpCode] = useState("");
-  const [otpVerified, setOtpVerified] = useState(false);
-  const [isSendingOtp, setIsSendingOtp] = useState(false);
-  const [isVerifyingOtp, setIsVerifyingOtp] = useState(false);
-  const [otpMessage, setOtpMessage] = useState<string | null>(null);
-  const [otpError, setOtpError] = useState<string | null>(null);
-  const [resendTimer, setResendTimer] = useState(0);
-
-  // Field 2: Pincode
   const [pincode, setPincode] = useState(ctxPincode || "");
-
-  // Field 3: Aadhaar
   const [aadhaarDigits, setAadhaarDigits] = useState("");
   const [aadhaarFocused, setAadhaarFocused] = useState(false);
 
-  // Form submission & handoff state
   const [formError, setFormError] = useState<string | null>(null);
-  const [isConnecting, setIsConnecting] = useState(false);
   const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
-  const redirectTimerRef = useRef<number | null>(null);
 
-  // Sync context pincode if user hasn't typed their own yet
   useEffect(() => {
     if (!pincode && ctxPincode && isValidPincode(ctxPincode)) {
       setPincode(ctxPincode);
     }
   }, [ctxPincode, pincode]);
 
-  // Resend countdown timer
-  useEffect(() => {
-    if (resendTimer <= 0) return;
-    const t = window.setTimeout(() => setResendTimer((v) => v - 1), 1000);
-    return () => window.clearTimeout(t);
-  }, [resendTimer]);
-
-  // Clear redirect timer on unmount
-  useEffect(() => {
-    return () => {
-      if (redirectTimerRef.current) {
-        window.clearTimeout(redirectTimerRef.current);
-      }
-    };
-  }, []);
-
-  // Derived branch match immediately when 6 digits entered
   const matchedBranch = useMemo(() => {
     if (pincode.length === 6 && isValidPincode(pincode)) {
       return findNearestServicePoint(pincode);
@@ -105,63 +72,14 @@ export function LeadCaptureForm({
     return null;
   }, [pincode]);
 
-  // Report dirty state up to modal for drop-off recovery popup
   useEffect(() => {
     const dirty =
+      fullName.trim().length > 0 ||
       mobile.length > 0 ||
-      otpCode.length > 0 ||
       aadhaarDigits.length > 0 ||
       (pincode.length > 0 && pincode !== ctxPincode);
-    onDirtyChange?.(dirty && !isConnecting && !whatsappUrl);
-  }, [mobile, otpCode, aadhaarDigits, pincode, ctxPincode, isConnecting, whatsappUrl, onDirtyChange]);
-
-  const handleMobileChange = (val: string) => {
-    const clean = sanitizeDigits(val, 10);
-    setMobile(clean);
-    setFormError(null);
-    if (otpVerified || otpSent) {
-      setOtpVerified(false);
-      setOtpSent(false);
-      setOtpCode("");
-      setOtpMessage(null);
-      setOtpError(null);
-    }
-  };
-
-  const handleSendOtp = async () => {
-    setOtpError(null);
-    setOtpMessage(null);
-    setIsSendingOtp(true);
-    try {
-      const res = await sendOtp(mobile);
-      if (!res.success) {
-        setOtpError(res.message);
-        return;
-      }
-      setOtpSent(true);
-      setOtpMessage(res.message);
-      setResendTimer(res.resendAfterSeconds ?? 30);
-    } finally {
-      setIsSendingOtp(false);
-    }
-  };
-
-  const handleVerifyOtp = async () => {
-    setOtpError(null);
-    setIsVerifyingOtp(true);
-    try {
-      const res = await verifyOtp(mobile, otpCode);
-      if (!res.verified) {
-        setOtpError(res.message);
-        return;
-      }
-      setOtpVerified(true);
-      setOtpMessage(res.message);
-      setFormError(null);
-    } finally {
-      setIsVerifyingOtp(false);
-    }
-  };
+    onDirtyChange?.(dirty && !whatsappUrl);
+  }, [fullName, mobile, aadhaarDigits, pincode, ctxPincode, whatsappUrl, onDirtyChange]);
 
   const handlePincodeChange = (val: string) => {
     const clean = sanitizeDigits(val, 6);
@@ -183,7 +101,9 @@ export function LeadCaptureForm({
       return formatAadhaar(aadhaarDigits);
     }
     if (aadhaarDigits.length === 12) {
-      return aadhaarFocused ? formatAadhaar(aadhaarDigits) : maskAadhaar(aadhaarDigits);
+      return aadhaarFocused
+        ? formatAadhaar(aadhaarDigits)
+        : maskAadhaar(aadhaarDigits);
     }
     return aadhaarDigits.length > 0 ? maskAadhaar(aadhaarDigits) : "";
   }, [aadhaarDigits, aadhaarFocused]);
@@ -192,17 +112,13 @@ export function LeadCaptureForm({
     e.preventDefault();
     setFormError(null);
 
-    if (!isValidIndianMobile(mobile)) {
-      setFormError("Please enter a valid 10-digit Indian mobile number.");
+    if (fullName.trim().length < 2) {
+      setFormError("Please enter your full name.");
       return;
     }
 
-    if (!otpVerified) {
-      setFormError(
-        otpSent
-          ? `Please verify the 6-digit OTP (Demo OTP: ${DEV_MOCK_OTP}).`
-          : "Please click 'Send OTP' and verify your mobile number."
-      );
+    if (!isValidIndianMobile(mobile)) {
+      setFormError("Please enter a valid 10-digit Indian mobile number.");
       return;
     }
 
@@ -211,8 +127,10 @@ export function LeadCaptureForm({
       return;
     }
 
-    if (!isValidAadhaar(aadhaarDigits)) {
-      setFormError("Please enter a valid 12-digit Aadhaar number.");
+    if (aadhaarDigits.length > 0 && !isValidAadhaar(aadhaarDigits)) {
+      setFormError(
+        "Please enter all 12 digits of Aadhaar, or leave it blank."
+      );
       return;
     }
 
@@ -221,56 +139,73 @@ export function LeadCaptureForm({
 
     const message = buildLeadWhatsAppMessage({
       serviceName,
+      fullName: fullName.trim(),
       mobile,
       pincode,
       branchCity: branch.city,
       branchState: branch.stateName,
-      aadhaarLast4: getAadhaarLast4(aadhaarDigits),
+      aadhaarLast4:
+        aadhaarDigits.length === 12 ? getAadhaarLast4(aadhaarDigits) : undefined,
       proposedCompanyName,
     });
 
     const url = buildWhatsAppUrl(branch.whatsappNumber, message);
     setWhatsappUrl(url);
-    setIsConnecting(true);
     onSubmitted?.(url);
 
-    // 1.5-second confirmation animation before opening WhatsApp
-    redirectTimerRef.current = window.setTimeout(() => {
-      window.open(url, "_blank", "noopener,noreferrer");
-    }, 1500);
+    // Open synchronously inside the form submit event so browsers don't block it
+    openWhatsAppRedirect(url);
   };
 
-  if (isConnecting && whatsappUrl && matchedBranch) {
+  if (whatsappUrl && matchedBranch) {
     return (
       <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6 text-center">
         <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-600 text-white shadow-lg shadow-emerald-600/20">
-          <MessageCircle className="h-7 w-7 animate-pulse" />
+          <MessageCircle className="h-7 w-7" />
         </div>
         <h3 className="font-heading text-xl font-bold text-navy-900">
-          Connecting you to your local expert...
+          Redirecting you to WhatsApp...
         </h3>
         <p className="mt-2 text-sm text-slate-600">
-          Assigned to <span className="font-semibold text-navy-900">{matchedBranch.name}</span>{" "}
-          ({matchedBranch.city}, {matchedBranch.stateName}). Opening WhatsApp with your
-          pre-filled request in a moment.
+          All your details are ready for{" "}
+          <span className="font-semibold text-navy-900">
+            {matchedBranch.name}
+          </span>{" "}
+          ({matchedBranch.city}, {matchedBranch.stateName}). Tap the button
+          below if WhatsApp did not open automatically.
         </p>
 
-        <div className="mt-4 rounded-xl border border-emerald-200/80 bg-white p-3.5 text-left text-xs text-slate-600 space-y-1">
+        <div className="mt-4 space-y-1 rounded-xl border border-emerald-200/80 bg-white p-3.5 text-left text-xs text-slate-600">
           <p>
-            <span className="font-semibold text-navy-900">Service:</span> {serviceName}
+            <span className="font-semibold text-navy-900">Service:</span>{" "}
+            {serviceName}
           </p>
           <p>
-            <span className="font-semibold text-navy-900">Mobile:</span> +91 {mobile} (Verified)
+            <span className="font-semibold text-navy-900">Name:</span>{" "}
+            {fullName.trim()}
           </p>
           <p>
-            <span className="font-semibold text-navy-900">Pincode:</span> {pincode} ({matchedBranch.city})
+            <span className="font-semibold text-navy-900">Mobile:</span> +91{" "}
+            {mobile}
           </p>
           <p>
-            <span className="font-semibold text-navy-900">Aadhaar (Masked):</span> XXXX-XXXX-{getAadhaarLast4(aadhaarDigits)}
+            <span className="font-semibold text-navy-900">Pincode:</span>{" "}
+            {pincode} ({matchedBranch.city})
           </p>
+          {aadhaarDigits.length === 12 ? (
+            <p>
+              <span className="font-semibold text-navy-900">
+                Aadhaar (Masked):
+              </span>{" "}
+              XXXX-XXXX-{getAadhaarLast4(aadhaarDigits)}
+            </p>
+          ) : null}
           {proposedCompanyName ? (
             <p>
-              <span className="font-semibold text-navy-900">Proposed Name:</span> {proposedCompanyName}
+              <span className="font-semibold text-navy-900">
+                Proposed Name:
+              </span>{" "}
+              {proposedCompanyName}
             </p>
           ) : null}
         </div>
@@ -288,11 +223,7 @@ export function LeadCaptureForm({
           </a>
           <button
             type="button"
-            onClick={() => {
-              if (redirectTimerRef.current) window.clearTimeout(redirectTimerRef.current);
-              setIsConnecting(false);
-              setWhatsappUrl(null);
-            }}
+            onClick={() => setWhatsappUrl(null)}
             className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-slate-600 hover:text-navy-900"
           >
             <Pencil className="h-3.5 w-3.5" />
@@ -304,14 +235,22 @@ export function LeadCaptureForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className={cn("space-y-4", compact && "space-y-3.5")} noValidate>
+    <form
+      onSubmit={handleSubmit}
+      className={cn("space-y-4", compact && "space-y-3.5")}
+      noValidate
+    >
       {proposedCompanyName ? (
         <div className="flex items-start justify-between gap-2 rounded-xl border border-cobalt-200 bg-cobalt-50 px-3.5 py-2.5 text-xs">
           <div className="flex items-start gap-2">
             <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-cobalt-600" />
             <div>
-              <p className="font-semibold text-cobalt-900">Proposed Company Name</p>
-              <p className="font-medium text-cobalt-700">{proposedCompanyName}</p>
+              <p className="font-semibold text-cobalt-900">
+                Proposed Company Name
+              </p>
+              <p className="font-medium text-cobalt-700">
+                {proposedCompanyName}
+              </p>
             </div>
           </div>
           {onClearProposedName ? (
@@ -326,125 +265,66 @@ export function LeadCaptureForm({
         </div>
       ) : null}
 
-      {/* Field 1: Mobile Number + Inline OTP */}
+      {/* Field 1: Full Name */}
+      <div>
+        <label
+          htmlFor={`lead-name-${compact ? "c" : "m"}`}
+          className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-navy-900"
+        >
+          <User className="h-3.5 w-3.5 text-slate-500" />
+          1. Full Name *
+        </label>
+        <input
+          id={`lead-name-${compact ? "c" : "m"}`}
+          type="text"
+          autoComplete="name"
+          placeholder="Your full name"
+          value={fullName}
+          onChange={(e) => {
+            setFullName(e.target.value);
+            setFormError(null);
+          }}
+          className="w-full rounded-xl border border-orange-200/90 bg-white px-3.5 py-2.5 text-sm font-medium text-navy-900 placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
+        />
+      </div>
+
+      {/* Field 2: Mobile Number */}
       <div>
         <label
           htmlFor={`lead-mobile-${compact ? "c" : "m"}`}
-          className="mb-1.5 flex items-center justify-between text-xs font-semibold text-navy-900"
+          className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-navy-900"
         >
-          <span className="inline-flex items-center gap-1.5">
-            <Smartphone className="h-3.5 w-3.5 text-slate-500" />
-            1. Mobile Number (10 digits)
-          </span>
-          {otpVerified ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
-              <CheckCircle2 className="h-3 w-3" /> Verified
-            </span>
-          ) : null}
+          <Smartphone className="h-3.5 w-3.5 text-slate-500" />
+          2. Mobile Number (10 digits) *
         </label>
-
-        <div className="flex gap-2">
-          <div className="relative flex-1">
-            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-500">
-              +91
-            </span>
-            <input
-              id={`lead-mobile-${compact ? "c" : "m"}`}
-              type="tel"
-              inputMode="numeric"
-              autoComplete="tel-national"
-              placeholder="9876543210"
-              value={mobile}
-              disabled={otpVerified}
-              onChange={(e) => handleMobileChange(e.target.value)}
-              className={cn(
-                "w-full rounded-xl border bg-white py-2.5 pl-11 pr-3 text-sm font-medium text-navy-900 placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15",
-                otpVerified
-                  ? "border-emerald-300 bg-emerald-50/40 text-emerald-900"
-                  : "border-orange-200/90"
-              )}
-            />
-          </div>
-
-          {!otpVerified ? (
-            <button
-              type="button"
-              onClick={handleSendOtp}
-              disabled={isSendingOtp || mobile.length !== 10 || resendTimer > 0}
-              className="inline-flex shrink-0 items-center justify-center rounded-xl bg-navy-900 px-3.5 py-2.5 text-xs font-semibold text-white transition hover:bg-navy-800 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
-            >
-              {isSendingOtp ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              ) : otpSent ? (
-                resendTimer > 0 ? `Resend (${resendTimer}s)` : "Resend"
-              ) : (
-                "Send OTP"
-              )}
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => handleMobileChange("")}
-              className="shrink-0 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
-            >
-              Change
-            </button>
-          )}
+        <div className="relative">
+          <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-500">
+            +91
+          </span>
+          <input
+            id={`lead-mobile-${compact ? "c" : "m"}`}
+            type="tel"
+            inputMode="numeric"
+            autoComplete="tel-national"
+            placeholder="9876543210"
+            value={mobile}
+            onChange={(e) => {
+              setMobile(sanitizeDigits(e.target.value, 10));
+              setFormError(null);
+            }}
+            className="w-full rounded-xl border border-orange-200/90 bg-white py-2.5 pl-11 pr-3 text-sm font-medium text-navy-900 placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
+          />
         </div>
-
-        {/* Inline OTP input */}
-        {otpSent && !otpVerified ? (
-          <div className="mt-2.5 rounded-xl border border-cobalt-200 bg-cobalt-50/60 p-3">
-            <div className="mb-1.5 flex items-center justify-between text-[11px]">
-              <span className="font-semibold text-cobalt-900">Enter 6-digit OTP</span>
-              <span className="rounded bg-white px-1.5 py-0.5 font-mono font-semibold text-cobalt-700 border border-cobalt-200">
-                Demo OTP: {DEV_MOCK_OTP}
-              </span>
-            </div>
-            <div className="flex gap-2">
-              <input
-                type="text"
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                placeholder="123456"
-                value={otpCode}
-                onChange={(e) => {
-                  setOtpCode(sanitizeDigits(e.target.value, 6));
-                  setOtpError(null);
-                }}
-                className="w-full rounded-lg border border-orange-200/90 bg-white px-3 py-2 font-mono text-sm tracking-[0.2em] text-navy-900 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
-              />
-              <button
-                type="button"
-                onClick={handleVerifyOtp}
-                disabled={isVerifyingOtp || otpCode.length !== 6}
-                className="inline-flex shrink-0 items-center justify-center rounded-lg bg-cobalt-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-cobalt-700 disabled:cursor-not-allowed disabled:bg-slate-300"
-              >
-                {isVerifyingOtp ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                ) : (
-                  "Verify OTP"
-                )}
-              </button>
-            </div>
-          </div>
-        ) : null}
-
-        {otpError ? (
-          <p className="mt-1 text-xs font-medium text-rose-600">{otpError}</p>
-        ) : otpMessage && !otpVerified ? (
-          <p className="mt-1 text-xs font-medium text-cobalt-700">{otpMessage}</p>
-        ) : null}
       </div>
 
-      {/* Field 2: Current Pincode */}
+      {/* Field 3: Current Pincode */}
       <div>
         <label
           htmlFor={`lead-pincode-${compact ? "c" : "m"}`}
           className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-navy-900"
         >
           <MapPin className="h-3.5 w-3.5 text-slate-500" />
-          2. Current Pincode (6 digits)
+          3. Current Pincode (6 digits) *
         </label>
         <input
           id={`lead-pincode-${compact ? "c" : "m"}`}
@@ -474,7 +354,7 @@ export function LeadCaptureForm({
         ) : null}
       </div>
 
-      {/* Field 3: Aadhaar Number (Auto-formatted & Masked) */}
+      {/* Field 4: Optional Masked Aadhaar */}
       <div>
         <div className="mb-1.5 flex items-center justify-between">
           <label
@@ -482,7 +362,8 @@ export function LeadCaptureForm({
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900"
           >
             <ShieldCheck className="h-3.5 w-3.5 text-slate-500" />
-            3. Aadhaar Number (12 digits)
+            4. Aadhaar Number{" "}
+            <span className="font-normal text-slate-400">(Optional)</span>
           </label>
           {aadhaarDigits.length === 12 ? (
             <button
@@ -505,13 +386,13 @@ export function LeadCaptureForm({
             onFocus={() => setAadhaarFocused(true)}
             onBlur={() => setAadhaarFocused(false)}
             onChange={(e) => handleAadhaarChange(e.target.value)}
-            className="w-full rounded-xl border border-orange-200/90 bg-white px-3.5 py-2.5 pr-9 font-mono text-sm font-medium tracking-[0.12em] text-navy-900 placeholder:tracking-normal placeholder:font-sans placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
+            className="w-full rounded-xl border border-orange-200/90 bg-white px-3.5 py-2.5 pr-9 font-mono text-sm font-medium tracking-[0.12em] text-navy-900 placeholder:font-sans placeholder:tracking-normal placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
           />
           <Lock className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-600" />
         </div>
         <p className="mt-1.5 flex items-center gap-1.5 text-[11px] text-slate-500">
           <Lock className="h-3 w-3 shrink-0 text-emerald-600" />
-          Used only for KYC readiness. Masked for your privacy.
+          Used only for KYC readiness. Masked &amp; only last 4 digits shared.
         </p>
       </div>
 
@@ -526,11 +407,11 @@ export function LeadCaptureForm({
         className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-emerald-600/20 transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-600/40"
       >
         <MessageCircle className="h-4 w-4" />
-        Continue to WhatsApp
+        Send Details on WhatsApp
       </button>
 
       <p className="text-center text-[11px] text-slate-500">
-        No online payment required. Get exact quote &amp; checklist on WhatsApp first.
+        Instantly opens WhatsApp with all your filled details pre-typed.
       </p>
     </form>
   );

@@ -71,9 +71,9 @@ export default function PrivacyPolicyPage() {
             To connect you with the nearest physical service point and assess statutory filing readiness, we collect only minimal purpose-bound inputs:
           </p>
           <ul className="list-disc pl-5 space-y-1">
-            <li><strong>Mobile Number (10 digits):</strong> Verified via OTP to prevent spam and initiate your WhatsApp consultation.</li>
+            <li><strong>Mobile Number (10 digits):</strong> Used to initiate your WhatsApp consultation and callback from your nearest desk.</li>
             <li><strong>Current Pincode (6 digits):</strong> Used strictly to route your request to our nearest local office across our 20+ state network.</li>
-            <li><strong>Aadhaar Number (Last 4 digits for handoff):</strong> Checked client-side strictly for KYC readiness (e.g., GST, MCA, Udyam, DSC filings).</li>
+            <li><strong>Aadhaar Number (Optional, Last 4 digits for handoff):</strong> Optional client-side KYC readiness check; masked on screen and only last 4 digits included if entered.</li>
             <li><strong>Optional Business Details:</strong> Such as proposed company name entered in the MCA Name Search utility.</li>
           </ul>
         </section>

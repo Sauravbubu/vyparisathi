@@ -4,25 +4,42 @@ import { sanitizeDigits } from "./utils";
 
 export interface LeadWhatsAppPayload {
   serviceName: string;
+  fullName: string;
   mobile: string;
   pincode: string;
   branchCity: string;
   branchState: string;
-  aadhaarLast4: string;
+  aadhaarLast4?: string;
   proposedCompanyName?: string;
+}
+
+export interface ContactWhatsAppPayload {
+  fullName: string;
+  mobile: string;
+  topic: string;
+  pincode?: string;
+  branchCity: string;
+  branchState: string;
+  notes?: string;
 }
 
 export function buildLeadWhatsAppMessage(payload: LeadWhatsAppPayload): string {
   const cleanMobile = sanitizeDigits(payload.mobile, 10);
   const cleanPincode = sanitizeDigits(payload.pincode, 6);
-  const cleanLast4 = payload.aadhaarLast4.slice(-4);
+  const cleanName = payload.fullName.trim();
 
   const lines = [
-    `Hi, I want to proceed with *${payload.serviceName}*.`,
+    `Hi Vyapari Sathi, I want to proceed with *${payload.serviceName}*.`,
+    `• Name: ${cleanName}`,
     `• Mobile: +91 ${cleanMobile}`,
     `• Pincode: ${cleanPincode} (Assigned Center: ${payload.branchCity}, ${payload.branchState})`,
-    `• Aadhaar (Last 4): XXXX-XXXX-${cleanLast4}`,
   ];
+
+  if (payload.aadhaarLast4 && payload.aadhaarLast4.trim().length >= 4) {
+    lines.push(
+      `• Aadhaar (Last 4): XXXX-XXXX-${payload.aadhaarLast4.slice(-4)}`
+    );
+  }
 
   if (payload.proposedCompanyName && payload.proposedCompanyName.trim()) {
     lines.push(
@@ -35,9 +52,46 @@ export function buildLeadWhatsAppMessage(payload: LeadWhatsAppPayload): string {
   return lines.join("\n");
 }
 
+export function buildContactWhatsAppMessage(
+  payload: ContactWhatsAppPayload
+): string {
+  const cleanMobile = sanitizeDigits(payload.mobile, 10);
+  const cleanPincode = payload.pincode ? sanitizeDigits(payload.pincode, 6) : "";
+
+  const lines = [
+    `Hi Vyapari Sathi, I submitted an inquiry on vyaparisathi.com.`,
+    `• Name: ${payload.fullName.trim()}`,
+    `• Mobile: +91 ${cleanMobile}`,
+    `• Service Required: ${payload.topic}`,
+    `• Assigned Center: ${payload.branchCity}, ${payload.branchState}${
+      cleanPincode ? ` (Pincode: ${cleanPincode})` : ""
+    }`,
+  ];
+
+  if (payload.notes && payload.notes.trim()) {
+    lines.push(`• Query: ${payload.notes.trim()}`);
+  }
+
+  lines.push("Please call or reply on WhatsApp with the next steps.");
+
+  return lines.join("\n");
+}
+
 export function buildWhatsAppUrl(phone: string, message: string): string {
   const cleanPhone = sanitizeDigits(phone) || BRAND_CONFIG.defaultWhatsapp;
   return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+}
+
+/**
+ * Synchronously redirect to WhatsApp inside a user submit gesture so browsers
+ * don't block the navigation as an unprompted popup.
+ */
+export function openWhatsAppRedirect(url: string): void {
+  if (typeof window === "undefined") return;
+  const popup = window.open(url, "_blank", "noopener,noreferrer");
+  if (!popup || popup.closed || typeof popup.closed === "undefined") {
+    window.location.assign(url);
+  }
 }
 
 export function buildDoubtWhatsAppUrl(

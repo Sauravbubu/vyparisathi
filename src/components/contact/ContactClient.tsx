@@ -4,11 +4,11 @@ import React, { useState } from "react";
 import {
   CheckCircle2,
   Clock,
+  ExternalLink,
   Mail,
   MapPin,
   MessageCircle,
   Phone,
-  Send,
 } from "lucide-react";
 import { BRAND_CONFIG } from "@/config/brand";
 import { findNearestServicePoint } from "@/services/locationService";
@@ -18,7 +18,12 @@ import {
   isValidPincode,
   sanitizeDigits,
 } from "@/lib/utils";
-import { buildBranchDirectWhatsAppUrl } from "@/lib/whatsapp";
+import {
+  buildBranchDirectWhatsAppUrl,
+  buildContactWhatsAppMessage,
+  buildWhatsAppUrl,
+  openWhatsAppRedirect,
+} from "@/lib/whatsapp";
 
 export function ContactClient() {
   const { matchedBranch, pincode: ctxPincode, setByPincode } = useLocation();
@@ -37,6 +42,7 @@ export function ContactClient() {
   const [notes, setNotes] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,7 +55,22 @@ export function ContactClient() {
       setError("Please enter a valid 10-digit Indian mobile number.");
       return;
     }
+
+    const message = buildContactWhatsAppMessage({
+      fullName: name.trim(),
+      mobile,
+      topic,
+      pincode: pinLookup || undefined,
+      branchCity: nearest.city,
+      branchState: nearest.stateName,
+      notes,
+    });
+    const url = buildWhatsAppUrl(nearest.whatsappNumber, message);
+    setWhatsappUrl(url);
     setSubmitted(true);
+
+    // Redirect synchronously inside the submit gesture
+    openWhatsAppRedirect(url);
   };
 
   return (
@@ -144,34 +165,45 @@ export function ContactClient() {
               Prefer a phone call before messaging? Leave your details and our {nearest.city} relationship manager will call you back.
             </p>
 
-            {submitted ? (
+            {submitted && whatsappUrl ? (
               <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center">
                 <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" />
                 <h3 className="mt-3 font-heading text-lg font-bold text-navy-900">
-                  Callback Request Received
+                  Redirecting you to WhatsApp...
                 </h3>
                 <p className="mt-1 text-sm text-slate-600">
-                  Thank you, <strong>{name}</strong>. Our <strong>{nearest.city}, {nearest.stateName}</strong> desk will reach out to <strong>+91 {mobile}</strong> shortly regarding <strong>{topic}</strong>.
+                  All your inquiry details are pre-filled for our{" "}
+                  <strong>{nearest.city}, {nearest.stateName}</strong> desk. Tap below if WhatsApp didn&apos;t open automatically.
                 </p>
+                <div className="mx-auto mt-4 max-w-md space-y-1 rounded-xl border border-emerald-200/80 bg-white p-3.5 text-left text-xs text-slate-600">
+                  <p><strong className="text-navy-900">Name:</strong> {name.trim()}</p>
+                  <p><strong className="text-navy-900">Mobile:</strong> +91 {mobile}</p>
+                  <p><strong className="text-navy-900">Service:</strong> {topic}</p>
+                  {notes.trim() ? (
+                    <p><strong className="text-navy-900">Query:</strong> {notes.trim()}</p>
+                  ) : null}
+                </div>
                 <div className="mt-5 flex flex-wrap justify-center gap-3">
                   <a
-                    href={buildBranchDirectWhatsAppUrl(nearest, pinLookup || undefined)}
+                    href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700"
+                    className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700"
                   >
                     <MessageCircle className="h-4 w-4" />
-                    Don&apos;t Want to Wait? Chat on WhatsApp
+                    Open WhatsApp Now
+                    <ExternalLink className="h-3.5 w-3.5 opacity-80" />
                   </a>
                   <button
                     type="button"
                     onClick={() => {
                       setSubmitted(false);
+                      setWhatsappUrl(null);
                       setName("");
                       setMobile("");
                       setNotes("");
                     }}
-                    className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-navy-900 hover:bg-slate-50"
+                    className="rounded-xl border border-orange-200 bg-white px-4 py-2.5 text-xs font-semibold text-navy-900 hover:bg-orange-50"
                   >
                     Submit Another Request
                   </button>
@@ -264,10 +296,10 @@ export function ContactClient() {
 
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cobalt-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-cobalt-700 sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-emerald-600/20 transition hover:bg-emerald-700 sm:w-auto"
                 >
-                  <Send className="h-4 w-4" />
-                  Request Local Desk Callback
+                  <MessageCircle className="h-4 w-4" />
+                  Send Details on WhatsApp
                 </button>
               </form>
             )}

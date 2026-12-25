@@ -157,7 +157,7 @@ export function LeadCaptureModal() {
                       {payload.serviceName}
                     </h2>
                     <p className="mt-0.5 text-xs text-slate-600">
-                      Verify 3 quick details to connect directly on WhatsApp.
+                      Fill in your quick details to connect directly on WhatsApp.
                     </p>
                   </div>
                   <button
