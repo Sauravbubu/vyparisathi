@@ -76,7 +76,7 @@ const FAQS: FaqEntry[] = [
   {
     question: "Can I meet your CS team in Bhubaneswar or Cuttack?",
     answer:
-      "Yes! Visit our Bhubaneswar HQ (Saheed Nagar 751007), Cuttack Center (Badambadi Plaza 753012), or Rourkela Desk (Uditnagar 769012) for in-person consultation and DSC guidance.",
+      "Yes! Visit our Bhubaneswar HQ (Laxmisagar 751007), Cuttack Center (Badambadi Plaza 753012), or Rourkela Desk (Uditnagar 769012) for in-person consultation and DSC guidance.",
   },
   {
     question: "Do you also help with GST registration and Startup Odisha after incorporation?",

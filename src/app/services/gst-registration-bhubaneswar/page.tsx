@@ -25,12 +25,12 @@ import { FaqAccordion } from "@/components/seo/FaqAccordion";
 export const metadata: Metadata = buildPageMetadata({
   title: "GST Registration in Bhubaneswar & Odisha — Online Filing by Vyapari Sathi",
   description:
-    "Get fast GST registration in Bhubaneswar, Cuttack & across Odisha (State Code 21) with Vyapari Sathi. ₹999 starting fee, ₹0 govt fee, Odia/Hindi/English WhatsApp support from our Saheed Nagar HQ.",
+    "Get fast GST registration in Bhubaneswar, Cuttack & across Odisha (State Code 21) with Vyapari Sathi. ₹999 starting fee, ₹0 govt fee, Odia/Hindi/English WhatsApp support from our Laxmisagar HQ.",
   path: "/services/gst-registration-bhubaneswar",
   keywords: [
     "GST registration Bhubaneswar",
     "GST registration Odisha",
-    "GST consultant Saheed Nagar Bhubaneswar",
+    "GST consultant Laxmisagar Bhubaneswar",
     "new GST number Odisha state code 21",
     "GST filing Patia Cuttack Rourkela",
     "Vyapari Sathi GST",
@@ -44,7 +44,7 @@ const INCLUDED_ITEMS = [
   "Aadhaar authentication & Principal Place of Business proof verification",
   "Clarification reply support if the Odisha GST Officer raises a query",
   "Downloadable GST Registration Certificate (Form GST REG-06)",
-  "Walk-in support at Saheed Nagar (Bhubaneswar), Badambadi (Cuttack) & Uditnagar (Rourkela)",
+  "Walk-in support at Laxmisagar (Bhubaneswar), Badambadi (Cuttack) & Uditnagar (Rourkela)",
 ];
 
 const DOCUMENTS = [
@@ -84,6 +84,7 @@ const STEPS = [
 ];
 
 const LOCAL_AREAS = [
+  "Laxmisagar & Ganesh Mandap Chak",
   "Saheed Nagar",
   "Patia & Infocity",
   "Chandrasekharpur",
@@ -112,7 +113,7 @@ const FAQS: FaqEntry[] = [
   {
     question: "Can I visit a physical office in Bhubaneswar for GST help?",
     answer:
-      "Yes. Vyapari Sathi (also searched as VyapariSathi or Vyapar Sathi) is headquartered at Unit 402, Trade Tower, Saheed Nagar, Bhubaneswar, Odisha 751007, with additional desks in Cuttack and Rourkela.",
+      "Yes. Vyapari Sathi (also searched as VyapariSathi or Vyapar Sathi) is headquartered at Plot 1024, Ganesh Mandap Chak, Laxmisagar, Bhubaneswar, Odisha 751007, with additional desks in Cuttack and Rourkela.",
   },
   {
     question: "How many days does it take to get a GST number in Odisha?",
@@ -225,7 +226,7 @@ export default function GstRegistrationBhubaneswarPage() {
                 Start selling legally across Odisha and India with hassle-free GSTIN filing from{" "}
                 <strong className="text-navy-900">{BRAND_CONFIG.name}</strong> (also searched as{" "}
                 <strong className="text-navy-900">VyapariSathi</strong> or{" "}
-                <strong className="text-navy-900">Vyapar Sathi</strong>). Fast online filing backed by our Saheed Nagar, Bhubaneswar HQ.
+                <strong className="text-navy-900">Vyapar Sathi</strong>). Fast online filing backed by our Laxmisagar, Bhubaneswar HQ.
               </p>
 
               <div className="mt-5 flex flex-wrap items-center gap-4 rounded-2xl border border-orange-200/70 bg-orange-50/50 p-4">

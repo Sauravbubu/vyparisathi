@@ -29,13 +29,13 @@ export const BRAND_CONFIG = {
   shortUsp: "20+ States Physical Presence",
   description:
     "Vyapari Sathi (vyaparisathi.com) is India's phygital GST registration, Private Limited company incorporation, ITR filing, Trademark & FSSAI compliance platform across 20+ states.",
-  defaultWhatsapp: process.env.NEXT_PUBLIC_DEFAULT_WHATSAPP || "919876543210",
+  defaultWhatsapp: process.env.NEXT_PUBLIC_DEFAULT_WHATSAPP || "918093556184",
   supportEmail: "help@vyaparisathi.com",
   grievanceEmail: "privacy@vyaparisathi.com",
-  supportPhone: "+91 1800-120-4590",
+  supportPhone: "+91 8093556184",
   timings: "Mon – Sat, 9:30 AM – 7:00 PM IST",
   hqAddress:
-    "Unit 402, Trade Tower, Saheed Nagar, Bhubaneswar, Odisha 751007",
+    "Plot 1024, Ganesh Mandap Chak, Laxmisagar, Bhubaneswar, Odisha 751007",
   foundedYear: 2021,
   cinPlaceholder: "U74999OR2021PTC038192",
   navLinks: [

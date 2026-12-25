@@ -64,9 +64,9 @@ Keep **Name, Address, Phone (NAP)** identical to the website footer and `LocalBu
 | **Business Name** | `Vyapari Sathi` |
 | **Primary Category** | `Tax Consultant` *(or `Business Management Consultant`)* |
 | **Secondary Categories** | `Company Registry`, `Legal Services`, `Accounting Firm` |
-| **Street Address** | `Unit 402, Trade Tower, Saheed Nagar` |
+| **Street Address** | `Plot 1024, Ganesh Mandap Chak, Laxmisagar` |
 | **City / State / PIN** | `Bhubaneswar, Odisha 751007` |
-| **Phone** | `+91 1800-120-4590` |
+| **Phone** | `+91 8093556184` |
 | **Website** | `https://vyaparisathi.com` |
 | **Hours** | `Monday – Saturday, 9:30 AM – 7:00 PM IST` *(Sunday Closed)* |
 | **Service Areas** | `Bhubaneswar, Cuttack, Rourkela, Odisha, India` |

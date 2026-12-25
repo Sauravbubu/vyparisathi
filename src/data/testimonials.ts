@@ -25,7 +25,7 @@ export const TESTIMONIALS: Testimonial[] = [
     state: "Odisha",
     service: "Pvt Ltd + FSSAI + GST",
     quote:
-      "We checked our company name right on the site and connected with the Saheed Nagar center on WhatsApp within minutes. Having a real local office gave our family investors total confidence.",
+      "We checked our company name right on the site and connected with the Laxmisagar center on WhatsApp within minutes. Having a real local office gave our family investors total confidence.",
     rating: 5,
   },
   {
@@ -124,6 +124,6 @@ export const GENERAL_FAQS: GeneralFaq[] = [
   {
     question: "What is the official website of Vyapari Sathi?",
     answer:
-      "The official website of Vyapari Sathi (also searched as VyapariSathi or Vyapar Sathi) is https://vyaparisathi.com. Our corporate headquarters is at Unit 402, Trade Tower, Saheed Nagar, Bhubaneswar, Odisha 751007, with 35+ local service points across 20+ Indian states.",
+      "The official website of Vyapari Sathi (also searched as VyapariSathi or Vyapar Sathi) is https://vyaparisathi.com. Our corporate headquarters is at Plot 1024, Ganesh Mandap Chak, Laxmisagar, Bhubaneswar, Odisha 751007, with 35+ local service points across 20+ Indian states.",
   },
 ];

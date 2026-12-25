@@ -89,7 +89,7 @@ export function buildOrganizationSchema() {
     email: BRAND_CONFIG.supportEmail,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Unit 402, Trade Tower, Saheed Nagar",
+      streetAddress: "Plot 1024, Ganesh Mandap Chak, Laxmisagar",
       addressLocality: "Bhubaneswar",
       addressRegion: "Odisha",
       postalCode: "751007",
@@ -153,7 +153,7 @@ export function buildBhubaneswarHqSchema() {
     },
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Unit 402, Trade Tower, Saheed Nagar",
+      streetAddress: "Plot 1024, Ganesh Mandap Chak, Laxmisagar",
       addressLocality: "Bhubaneswar",
       addressRegion: "Odisha",
       postalCode: "751007",

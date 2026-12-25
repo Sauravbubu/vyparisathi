@@ -27,13 +27,13 @@ import { FaqAccordion } from "@/components/seo/FaqAccordion";
 export const metadata: Metadata = buildPageMetadata({
   title: "Vyapari Sathi Odisha — Bhubaneswar, Cuttack & Rourkela Compliance Centers",
   description:
-    "Visit or WhatsApp Vyapari Sathi's 3 Odisha compliance hubs in Bhubaneswar (Saheed Nagar HQ), Cuttack (Badambadi), and Rourkela (Uditnagar) for GST, Pvt Ltd, ITR, FSSAI & Trademark.",
+    "Visit or WhatsApp Vyapari Sathi's 3 Odisha compliance hubs in Bhubaneswar (Laxmisagar HQ), Cuttack (Badambadi), and Rourkela (Uditnagar) for GST, Pvt Ltd, ITR, FSSAI & Trademark.",
   path: "/locations/odisha",
   keywords: [
     "Vyapari Sathi Odisha",
     "Vyapari Sathi Bhubaneswar HQ",
     "GST consultant Bhubaneswar Cuttack Rourkela",
-    "CA CS office Saheed Nagar Bhubaneswar",
+    "CA CS office Laxmisagar Bhubaneswar",
     "ROC Cuttack filing consultant",
     "business registration Odisha",
   ],
@@ -44,7 +44,7 @@ const ODISHA_FAQS: FaqEntry[] = [
   {
     question: "Where is the Vyapari Sathi head office in Odisha?",
     answer:
-      "Our head office is at Unit 402, Trade Tower, Saheed Nagar, Bhubaneswar, Odisha 751007. We also operate local centers in Cuttack (Badambadi Plaza 753012) and Rourkela (Uditnagar 769012).",
+      "Our head office is at Plot 1024, Ganesh Mandap Chak, Laxmisagar, Bhubaneswar, Odisha 751007. We also operate local centers in Cuttack (Badambadi Plaza 753012) and Rourkela (Uditnagar 769012).",
   },
   {
     question: "Do your Odisha centers provide support in Odia language?",
