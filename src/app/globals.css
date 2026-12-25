@@ -10,27 +10,45 @@
   --color-navy-800: #1e293b;
   --color-navy-700: #334155;
 
-  /* Primary Brand Warm Saffron-Orange (mapped onto cobalt-* utilities) */
-  --color-cobalt-50: #fff7ed;
-  --color-cobalt-100: #ffedd5;
-  --color-cobalt-200: #fed7aa;
-  --color-cobalt-300: #fdba74;
-  --color-cobalt-400: #fb923c;
-  --color-cobalt-500: #f97316;
-  --color-cobalt-600: #f06906;
-  --color-cobalt-700: #d95600;
-  --color-cobalt-800: #9a3412;
-  --color-cobalt-900: #7c2d12;
+  /* Primary Brand Warm Saffron-Orange */
+  --color-brand-50: #fff7ed;
+  --color-brand-100: #ffedd5;
+  --color-brand-200: #fed7aa;
+  --color-brand-300: #fdba74;
+  --color-brand-400: #fb923c;
+  --color-brand-500: #f97316;
+  --color-brand-600: #f06906;
+  --color-brand-700: #d95600;
+  --color-brand-800: #9a3412;
+  --color-brand-900: #7c2d12;
 
-  /* Verified Emerald / WhatsApp */
+  /* Unified WhatsApp & Verified Emerald */
+  --color-wa-50: #ecfdf5;
+  --color-wa-500: #10b981;
+  --color-wa-600: #16a34a;
+  --color-wa-700: #15803d;
+
   --color-emerald-brand-600: #16a34a;
   --color-emerald-brand-500: #10b981;
   --color-emerald-brand-50: #ecfdf5;
 
-  /* Surfaces & Borders */
+  /* Unified Surfaces & Borders */
   --color-surface: #ffffff;
+  --color-surface-card: #ffffff;
+  --color-surface-canvas: #fffbf7;
+  --color-surface-tinted: #fff5eb;
   --color-surface-muted: #fff7ed;
+  --color-border-subtle: #f5dec7;
+  --color-border-strong: #eab88a;
   --color-border-hairline: #fed7aa;
+}
+
+:root {
+  --header-height: 108px;
+  --sticky-top: 124px;
+  --shadow-card: 0 1px 3px rgba(124, 45, 18, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-elevated: 0 10px 25px -5px rgba(124, 45, 18, 0.1), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+  --shadow-modal: 0 24px 48px -12px rgba(9, 14, 26, 0.28);
 }
 
 @layer base {
@@ -55,6 +73,15 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
     letter-spacing: -0.025em;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #f06906;
+    outline-offset: 2px;
   }
 }
 

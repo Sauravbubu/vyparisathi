@@ -43,7 +43,7 @@ export function BrandLogo({ variant = "dark", className }: BrandLogoProps) {
         </span>
         <span
           className={cn(
-            "mt-0.5 text-[10px] font-semibold tracking-wide",
+            "mt-0.5 hidden text-[11px] font-semibold tracking-wide sm:block",
             isLightHeader ? "text-slate-600" : "text-slate-300"
           )}
         >

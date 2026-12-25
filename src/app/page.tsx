@@ -46,7 +46,7 @@ export default function HomePage() {
       />
       <GeoHero />
       <ServiceExplorer />
-      <section className="bg-white pb-14 sm:pb-20">
+      <section className="bg-surface-canvas pb-14 sm:pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <McaNameSearchWidget variant="banner" />
         </div>

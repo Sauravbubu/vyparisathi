@@ -13,6 +13,7 @@ import {
   buildPageMetadata,
 } from "@/lib/seo";
 import { LocationsExplorerClient } from "@/components/locations/LocationsExplorerClient";
+import { LocationsGridSkeleton } from "@/components/ui/Skeleton";
 
 export const metadata: Metadata = buildPageMetadata({
   title: `${BRAND_CONFIG.name} Service Points Across 20+ States in India — Pincode Locator`,
@@ -72,13 +73,7 @@ export default function LocationsPage() {
         </div>
       </section>
 
-      <Suspense
-        fallback={
-          <div className="mx-auto max-w-7xl px-4 py-16 text-center text-sm text-slate-500">
-            Loading 20+ state service centers...
-          </div>
-        }
-      >
+      <Suspense fallback={<LocationsGridSkeleton />}>
         <LocationsExplorerClient />
       </Suspense>
     </div>

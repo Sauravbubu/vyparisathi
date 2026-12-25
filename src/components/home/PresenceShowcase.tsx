@@ -22,7 +22,7 @@ export function PresenceShowcase() {
   const branches = getServicePointsByState(activeState.stateCode);
 
   return (
-    <section className="border-y border-orange-200/70 bg-gradient-to-b from-orange-50/90 to-[#FFF8F1] py-14 sm:py-20">
+    <section className="border-y border-border-subtle bg-surface-tinted py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
@@ -59,8 +59,8 @@ export function PresenceShowcase() {
                   className={cn(
                     "group flex flex-col items-start rounded-xl border p-3 text-left transition",
                     selected
-                      ? "border-cobalt-600 bg-cobalt-600 text-white shadow-md shadow-cobalt-600/20"
-                      : "border-orange-200/70 bg-white text-navy-900 hover:border-cobalt-300 hover:bg-cobalt-50/50"
+                      ? "border-brand-600 bg-brand-600 text-white shadow-md shadow-brand-600/20"
+                      : "border-orange-200/70 bg-white text-navy-900 hover:border-brand-300 hover:bg-brand-50/50"
                   )}
                 >
                   <span
@@ -111,7 +111,7 @@ export function PresenceShowcase() {
               </div>
 
               <div className="border-b border-orange-100 pb-3.5">
-                <p className="text-xs font-bold text-cobalt-600">
+                <p className="text-xs font-bold text-brand-600">
                   {activeState.greeting}
                 </p>
                 <h3 className="mt-0.5 font-heading text-lg font-bold text-navy-900">
@@ -159,7 +159,7 @@ export function PresenceShowcase() {
 
               <Link
                 href={activeState.stateCode === "OD" ? "/locations/odisha" : `/locations?state=${activeState.stateCode}`}
-                className="mt-4 inline-flex items-center justify-center gap-1 text-xs font-semibold text-cobalt-600 hover:text-cobalt-800"
+                className="mt-4 inline-flex items-center justify-center gap-1 text-xs font-semibold text-brand-600 hover:text-brand-800"
               >
                 {activeState.stateCode === "OD"
                   ? "Explore Odisha Hubs (Bhubaneswar, Cuttack & Rourkela)"

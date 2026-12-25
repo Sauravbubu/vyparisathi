@@ -107,7 +107,7 @@ export function LocationsExplorerClient() {
             </label>
             <div className="flex gap-2">
               <div className="relative flex-1">
-                <MapPin className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-cobalt-600" />
+                <MapPin className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-600" />
                 <input
                   id="locator-pincode"
                   type="text"
@@ -126,7 +126,7 @@ export function LocationsExplorerClient() {
                       setMatchedPinBranch(null);
                     }
                   }}
-                  className="w-full rounded-xl border border-orange-200/90 py-2.5 pl-9 pr-3 text-sm font-medium text-navy-900 placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
+                  className="w-full rounded-xl border border-orange-200/90 py-2.5 pl-9 pr-3 text-sm font-medium text-navy-900 placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
                 />
               </div>
               <button
@@ -158,7 +158,7 @@ export function LocationsExplorerClient() {
                 if (next !== "ALL") setByState(next);
                 setMatchedPinBranch(null);
               }}
-              className="w-full rounded-xl border border-orange-200/90 bg-white px-3 py-2.5 text-sm font-medium text-navy-900 focus:border-cobalt-600 focus:outline-none"
+              className="w-full rounded-xl border border-orange-200/90 bg-white px-3 py-2.5 text-sm font-medium text-navy-900 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
             >
               <option value="ALL">All 20 States ({SERVICE_POINTS.length} Centers)</option>
               {STATE_COVERAGES.map((st) => (
@@ -185,7 +185,7 @@ export function LocationsExplorerClient() {
                 value={citySearch}
                 onChange={(e) => setCitySearch(e.target.value)}
                 placeholder="e.g. Bhubaneswar, Pune, Kochi..."
-                className="w-full rounded-xl border border-orange-200/90 py-2.5 pl-9 pr-8 text-sm text-navy-900 placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none"
+                className="w-full rounded-xl border border-orange-200/90 py-2.5 pl-9 pr-8 text-sm text-navy-900 placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
               />
               {citySearch ? (
                 <button
@@ -237,7 +237,7 @@ export function LocationsExplorerClient() {
             setMatchedPinBranch(null);
           }}
           className={cn(
-            "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition",
+            "inline-flex min-h-[40px] shrink-0 items-center rounded-full border px-4 py-2 text-xs font-semibold transition",
             selectedState === "ALL"
               ? "border-navy-900 bg-navy-900 text-white"
               : "border-orange-200/80 bg-white text-slate-700 hover:border-orange-300"
@@ -255,10 +255,10 @@ export function LocationsExplorerClient() {
               setMatchedPinBranch(null);
             }}
             className={cn(
-              "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition",
+              "inline-flex min-h-[40px] shrink-0 items-center rounded-full border px-4 py-2 text-xs font-semibold transition",
               selectedState === st.stateCode
-                ? "border-cobalt-600 bg-cobalt-600 text-white"
-                : "border-orange-200/80 bg-white text-slate-700 hover:border-cobalt-300"
+                ? "border-brand-600 bg-brand-600 text-white"
+                : "border-orange-200/80 bg-white text-slate-700 hover:border-brand-300"
             )}
           >
             {st.stateName}
@@ -297,7 +297,7 @@ export function LocationsExplorerClient() {
                     </span>
                   ) : null}
                 </div>
-                <MapPin className="h-4 w-4 shrink-0 text-cobalt-600" />
+                <MapPin className="h-4 w-4 shrink-0 text-brand-600" />
               </div>
 
               <h3 className="mt-3 font-heading text-lg font-bold text-navy-900">
@@ -322,7 +322,7 @@ export function LocationsExplorerClient() {
                 </p>
                 <p className="flex items-center gap-1.5">
                   <Phone className="h-3.5 w-3.5 text-slate-400" />
-                  <a href={`tel:${sp.phone}`} className="hover:text-cobalt-600">
+                  <a href={`tel:${sp.phone}`} className="hover:text-brand-600">
                     {sp.phone}
                   </a>
                 </p>
@@ -357,7 +357,7 @@ export function LocationsExplorerClient() {
               setPincodeInput("");
               setMatchedPinBranch(null);
             }}
-            className="mt-3 rounded-xl bg-cobalt-600 px-4 py-2 text-xs font-semibold text-white"
+            className="mt-3 rounded-xl bg-brand-600 px-4 py-2 text-xs font-semibold text-white"
           >
             Show All 20+ States
           </button>

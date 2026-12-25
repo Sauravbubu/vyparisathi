@@ -170,7 +170,7 @@ export default function TrademarkRegistrationIndiaPage() {
           <article className="space-y-10 lg:col-span-8">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full border border-cobalt-200 bg-cobalt-50 px-3 py-1 text-xs font-semibold text-cobalt-700">
+                <span className="rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
                   IP India E-Filing · All 45 Classes
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-3 py-1 text-xs font-medium text-slate-700 border border-orange-200/60">
@@ -239,7 +239,7 @@ export default function TrademarkRegistrationIndiaPage() {
                     key={doc}
                     className="flex items-start gap-2.5 rounded-xl border border-orange-200/70 bg-white p-3.5 text-sm text-slate-700"
                   >
-                    <FileText className="mt-0.5 h-4 w-4 shrink-0 text-cobalt-600" />
+                    <FileText className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
                     <span>{doc}</span>
                   </div>
                 ))}
@@ -248,7 +248,7 @@ export default function TrademarkRegistrationIndiaPage() {
 
             <section className="rounded-2xl border border-orange-200/70 bg-orange-50/50 p-6">
               <h2 className="inline-flex items-center gap-2 font-heading text-lg font-bold text-navy-900">
-                <Award className="h-5 w-5 text-cobalt-600" />
+                <Award className="h-5 w-5 text-brand-600" />
                 Pan-India Coverage Across All 5 Trade Marks Registry Offices
               </h2>
               <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
@@ -267,7 +267,7 @@ export default function TrademarkRegistrationIndiaPage() {
               <div className="mt-4 flex flex-wrap gap-3 text-xs font-semibold">
                 <Link
                   href="/services/trademark-objection-reply"
-                  className="inline-flex items-center gap-1 text-cobalt-700 hover:underline"
+                  className="inline-flex items-center gap-1 text-brand-700 hover:underline"
                 >
                   Trademark Objection Reply <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
@@ -295,7 +295,7 @@ export default function TrademarkRegistrationIndiaPage() {
           </article>
 
           <aside className="lg:col-span-4">
-            <div className="sticky top-24 overflow-hidden rounded-2xl border border-orange-200/80 bg-white shadow-xl shadow-orange-200/40">
+            <div className="sticky top-[124px] overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-[var(--shadow-elevated)]">
               <div className="bg-navy-900 px-5 py-4 text-white">
                 <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
                   Free Class Search

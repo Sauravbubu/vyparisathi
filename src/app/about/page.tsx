@@ -100,7 +100,7 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-5xl grid-cols-2 gap-6 px-4 sm:grid-cols-4 sm:px-6 lg:px-8">
           {BRAND_CONFIG.trustStats.map((s) => (
             <div key={s.label}>
-              <p className="font-heading text-3xl font-extrabold text-cobalt-600">
+              <p className="font-heading text-3xl font-extrabold text-brand-600">
                 {s.value}
               </p>
               <p className="mt-0.5 text-sm font-bold text-navy-900">{s.label}</p>
@@ -181,7 +181,7 @@ export default function AboutPage() {
                   key={t.role}
                   className="rounded-2xl border border-orange-200/70 bg-white p-5"
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-cobalt-50 text-cobalt-600">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
                     <Icon className="h-5 w-5" />
                   </span>
                   <h3 className="mt-3 font-heading text-base font-bold text-navy-900">
@@ -199,9 +199,9 @@ export default function AboutPage() {
 
       {/* CTA */}
       <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 rounded-2xl border border-cobalt-200 bg-cobalt-50/70 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div className="flex flex-col gap-4 rounded-2xl border border-brand-200 bg-brand-50/70 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div className="flex items-start gap-3">
-            <ShieldCheck className="mt-1 h-6 w-6 shrink-0 text-cobalt-600" />
+            <ShieldCheck className="mt-1 h-6 w-6 shrink-0 text-brand-600" />
             <div>
               <h2 className="font-heading text-xl font-bold text-navy-900">
                 Meet Your Local Compliance Desk

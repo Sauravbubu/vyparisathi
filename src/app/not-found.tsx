@@ -5,7 +5,7 @@ import { ArrowLeft, MapPin, Search } from "lucide-react";
 export default function NotFound() {
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-2xl flex-col items-center justify-center px-4 py-20 text-center">
-      <span className="rounded-full bg-cobalt-50 px-3 py-1 text-xs font-bold text-cobalt-700">
+      <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-700">
         404 · Page Not Found
       </span>
       <h1 className="mt-4 font-heading text-3xl font-extrabold text-navy-900 sm:text-4xl">
@@ -26,7 +26,7 @@ export default function NotFound() {
           href="/services"
           className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-navy-900 hover:bg-slate-50"
         >
-          <Search className="h-4 w-4 text-cobalt-600" />
+          <Search className="h-4 w-4 text-brand-600" />
           Browse Services
         </Link>
         <Link

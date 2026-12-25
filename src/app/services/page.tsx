@@ -8,6 +8,7 @@ import {
   buildServicesItemListSchema,
 } from "@/lib/seo";
 import { ServicesDirectoryClient } from "@/components/services/ServicesDirectoryClient";
+import { ServicesGridSkeleton } from "@/components/ui/Skeleton";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "All Business, GST, Tax & Legal Compliance Services in India",
@@ -45,7 +46,7 @@ export default function ServicesPage() {
       <section className="border-b border-orange-200/70 bg-gradient-to-b from-orange-50/90 to-[#FFFBF5] py-10 sm:py-12">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8">
           <div className="lg:col-span-7">
-            <span className="text-xs font-bold uppercase tracking-wider text-cobalt-600">
+            <span className="text-xs font-bold uppercase tracking-wider text-brand-600">
               Services Directory
             </span>
             <h1 className="mt-1.5 font-heading text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
@@ -68,13 +69,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <Suspense
-        fallback={
-          <div className="mx-auto max-w-7xl px-4 py-16 text-center text-sm text-slate-500">
-            Loading services catalog...
-          </div>
-        }
-      >
+      <Suspense fallback={<ServicesGridSkeleton />}>
         <ServicesDirectoryClient />
       </Suspense>
     </div>

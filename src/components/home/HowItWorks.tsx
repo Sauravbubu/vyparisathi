@@ -8,7 +8,7 @@ const STEPS = [
     description:
       "Search across 38+ compliance services — GST, Pvt Ltd, ITR, FSSAI, Trademark, or ISO — with transparent starting fee notes.",
     icon: Search,
-    accent: "bg-cobalt-50 text-cobalt-600 border-cobalt-200",
+    accent: "bg-brand-50 text-brand-600 border-brand-200",
   },
   {
     step: "02",
@@ -30,10 +30,10 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section className="bg-[#FFFDFB] py-14 sm:py-20">
+    <section className="bg-surface-canvas py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="text-xs font-bold uppercase tracking-wider text-cobalt-600">
+          <span className="text-xs font-bold uppercase tracking-wider text-brand-600">
             Zero Checkout Friction
           </span>
           <h2 className="mt-1.5 font-heading text-2xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">

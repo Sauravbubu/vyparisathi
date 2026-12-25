@@ -32,7 +32,7 @@ export default function ContactPage() {
       <section className="border-b border-orange-200/70 bg-gradient-to-b from-orange-50/90 to-[#FFFDFB] py-10 sm:py-12">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8">
           <div className="lg:col-span-7">
-            <span className="text-xs font-bold uppercase tracking-wider text-cobalt-600">
+            <span className="text-xs font-bold uppercase tracking-wider text-brand-600">
               Contact &amp; Support
             </span>
             <h1 className="mt-1.5 font-heading text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">

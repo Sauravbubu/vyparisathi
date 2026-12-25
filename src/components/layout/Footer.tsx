@@ -22,7 +22,7 @@ export function Footer() {
   const categories = SERVICE_CATEGORIES.filter((c) => c.id !== "all");
 
   return (
-    <footer className="border-t-2 border-cobalt-500/70 bg-navy-900 text-slate-300 pb-20 md:pb-0">
+    <footer className="border-t-2 border-brand-500/70 bg-navy-900 text-slate-300 pb-20 md:pb-0">
       {/* Top trust strip */}
       <div className="border-b border-navy-800 bg-navy-950/60">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
@@ -62,17 +62,17 @@ export function Footer() {
             </p>
             <div className="space-y-2 pt-1 text-xs text-slate-400">
               <p className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cobalt-400" />
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-400" />
                 <span>HQ: {BRAND_CONFIG.hqAddress}</span>
               </p>
               <p className="flex items-center gap-2">
-                <Phone className="h-3.5 w-3.5 shrink-0 text-cobalt-400" />
+                <Phone className="h-3.5 w-3.5 shrink-0 text-brand-400" />
                 <a href={`tel:${BRAND_CONFIG.supportPhone}`} className="hover:text-white">
                   {BRAND_CONFIG.supportPhone}
                 </a>
               </p>
               <p className="flex items-center gap-2">
-                <Mail className="h-3.5 w-3.5 shrink-0 text-cobalt-400" />
+                <Mail className="h-3.5 w-3.5 shrink-0 text-brand-400" />
                 <a href={`mailto:${BRAND_CONFIG.supportEmail}`} className="hover:text-white">
                   {BRAND_CONFIG.supportEmail}
                 </a>

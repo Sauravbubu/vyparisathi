@@ -79,7 +79,7 @@ export function ServiceDetailClient({
             {/* Hero header */}
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-cobalt-50 px-3 py-1 text-xs font-semibold text-cobalt-700 border border-cobalt-200">
+                <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 border border-brand-200">
                   {service.categoryLabel}
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
@@ -197,7 +197,7 @@ export function ServiceDetailClient({
                     key={doc}
                     className="flex items-start gap-2.5 rounded-xl border border-orange-200/70 bg-white p-3.5 text-sm text-slate-700"
                   >
-                    <FileText className="mt-0.5 h-4 w-4 shrink-0 text-cobalt-600" />
+                    <FileText className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
                     <span>{doc}</span>
                   </div>
                 ))}
@@ -224,7 +224,7 @@ export function ServiceDetailClient({
                         <h3 className="font-heading text-base font-bold text-navy-900">
                           {step.title}
                         </h3>
-                        <span className="rounded-full bg-cobalt-50 px-2.5 py-0.5 text-[11px] font-semibold text-cobalt-700">
+                        <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-semibold text-brand-700">
                           {step.duration}
                         </span>
                       </div>
@@ -262,7 +262,7 @@ export function ServiceDetailClient({
                         <ChevronDown
                           className={cn(
                             "h-4 w-4 shrink-0 text-slate-400 transition-transform",
-                            open && "rotate-180 text-cobalt-600"
+                            open && "rotate-180 text-brand-600"
                           )}
                         />
                       </button>
@@ -282,7 +282,7 @@ export function ServiceDetailClient({
           <aside className="lg:col-span-4">
             <div
               id="sticky-lead-card"
-              className="sticky top-24 rounded-2xl border border-orange-200/80 bg-white shadow-xl shadow-orange-200/40 overflow-hidden"
+              className="sticky top-[124px] overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-[var(--shadow-elevated)]"
             >
               <div className="border-b border-slate-100 bg-navy-900 px-5 py-4 text-white">
                 <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
@@ -315,7 +315,7 @@ export function ServiceDetailClient({
         <section className="mt-16 border-t border-orange-200/70 pt-12">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-cobalt-600">
+              <span className="text-xs font-bold uppercase tracking-wider text-brand-600">
                 Related Services
               </span>
               <h2 className="mt-1 font-heading text-2xl font-bold text-navy-900">
@@ -324,7 +324,7 @@ export function ServiceDetailClient({
             </div>
             <Link
               href="/services"
-              className="text-sm font-semibold text-cobalt-600 hover:text-cobalt-800"
+              className="text-sm font-semibold text-brand-600 hover:text-brand-800"
             >
               View All →
             </Link>

@@ -9,11 +9,11 @@ export function TestimonialsFaq() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <section className="border-t border-orange-200/60 bg-orange-50/70 py-14 sm:py-20">
+    <section className="border-t border-border-subtle bg-surface-tinted py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Testimonials */}
         <div className="max-w-2xl">
-          <span className="text-xs font-bold uppercase tracking-wider text-cobalt-600">
+          <span className="text-xs font-bold uppercase tracking-wider text-brand-600">
             Client Stories Across India
           </span>
           <h2 className="mt-1.5 font-heading text-2xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
@@ -33,7 +33,7 @@ export function TestimonialsFaq() {
                     <Star key={i} className="h-4 w-4 fill-current" />
                   ))}
                 </div>
-                <span className="rounded-full bg-cobalt-50 px-2.5 py-0.5 text-[10px] font-semibold text-cobalt-700">
+                <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-[10px] font-semibold text-brand-700">
                   {item.service}
                 </span>
               </div>
@@ -59,7 +59,7 @@ export function TestimonialsFaq() {
         {/* General FAQs */}
         <div className="mt-16 grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-cobalt-600">
+            <span className="text-xs font-bold uppercase tracking-wider text-brand-600">
               Frequently Asked Questions
             </span>
             <h2 className="mt-1.5 font-heading text-2xl font-extrabold text-navy-900 sm:text-3xl">
@@ -90,7 +90,7 @@ export function TestimonialsFaq() {
                     <ChevronDown
                       className={cn(
                         "h-5 w-5 shrink-0 text-slate-400 transition-transform",
-                        isOpen && "rotate-180 text-cobalt-600"
+                        isOpen && "rotate-180 text-brand-600"
                       )}
                     />
                   </button>

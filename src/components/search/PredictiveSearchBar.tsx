@@ -116,7 +116,7 @@ export function PredictiveSearchBar({
         className={cn(
           "flex items-center rounded-2xl border bg-white transition",
           isFocused
-            ? "border-cobalt-600 ring-4 ring-cobalt-600/10 shadow-md"
+            ? "border-brand-600 ring-4 ring-brand-600/10 shadow-md"
             : "border-orange-200/90 shadow-sm hover:border-orange-300",
           size === "lg" ? "px-4 py-1.5" : "px-3.5 py-1"
         )}
@@ -154,7 +154,7 @@ export function PredictiveSearchBar({
         <Link
           href={query.trim() ? `/services?q=${encodeURIComponent(query.trim())}` : "/services"}
           className={cn(
-            "ml-1 hidden shrink-0 items-center gap-1.5 rounded-xl bg-cobalt-600 font-semibold text-white transition hover:bg-cobalt-700 sm:inline-flex",
+            "ml-1 hidden shrink-0 items-center gap-1.5 rounded-xl bg-brand-600 font-semibold text-white transition hover:bg-brand-700 sm:inline-flex",
             size === "lg" ? "px-4 py-2.5 text-sm" : "px-3 py-1.5 text-xs"
           )}
         >
@@ -177,7 +177,7 @@ export function PredictiveSearchBar({
                     aria-selected={idx === activeIndex}
                     className={cn(
                       "flex items-center justify-between gap-3 px-4 py-3 transition",
-                      idx === activeIndex ? "bg-cobalt-50/70" : "hover:bg-orange-50/50"
+                      idx === activeIndex ? "bg-brand-50/70" : "hover:bg-orange-50/50"
                     )}
                   >
                     <button
@@ -215,14 +215,14 @@ export function PredictiveSearchBar({
                           });
                         }}
                         title={`Start ${service.title} on WhatsApp`}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 transition hover:bg-emerald-600 hover:text-white"
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-wa-50 text-wa-700 transition hover:bg-wa-600 hover:text-white"
                       >
                         <MessageCircle className="h-4 w-4" />
                       </button>
                       <Link
                         href={`/services/${service.slug}`}
                         onClick={() => setIsFocused(false)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-navy-900 transition hover:border-cobalt-600 hover:text-cobalt-600"
+                        className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-border-subtle bg-white px-3 py-2 text-xs font-semibold text-navy-900 transition hover:border-brand-600 hover:text-brand-600"
                       >
                         View
                         <ArrowRight className="h-3 w-3" />
@@ -238,7 +238,7 @@ export function PredictiveSearchBar({
                 <Link
                   href={`/services?q=${encodeURIComponent(query.trim())}`}
                   onClick={() => setIsFocused(false)}
-                  className="font-semibold text-cobalt-600 hover:text-cobalt-800"
+                  className="font-semibold text-brand-600 hover:text-brand-800"
                 >
                   View all results →
                 </Link>

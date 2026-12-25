@@ -53,7 +53,7 @@ export function WhyChooseUs() {
 
         <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-cobalt-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-brand-400">
               Why Founders Trust Us
             </span>
             <h2 className="mt-2 font-heading text-2xl font-extrabold leading-tight sm:text-4xl">
@@ -80,7 +80,7 @@ export function WhyChooseUs() {
                   key={pillar.title}
                   className="rounded-2xl border border-navy-800 bg-navy-800/50 p-5"
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-cobalt-600/20 text-cobalt-300">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600/20 text-brand-300">
                     <Icon className="h-5 w-5" />
                   </span>
                   <h3 className="mt-4 font-heading text-base font-bold text-white">

@@ -388,7 +388,15 @@ export function Header() {
   }, [pathname]);
 
   useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpenMenuId(null);
+        setIsLocationOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
     return () => {
+      window.removeEventListener("keydown", onKeyDown);
       if (closeTimeoutRef.current) window.clearTimeout(closeTimeoutRef.current);
     };
   }, []);
@@ -435,17 +443,19 @@ export function Header() {
         <div className="mx-auto flex h-[42px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           {/* Left: ISO Badge + Phone + Email */}
           <div className="flex min-w-0 items-center gap-3">
-            <IsoSealBadge />
+            <span className="hidden sm:inline-flex">
+              <IsoSealBadge />
+            </span>
             <a
               href={`tel:${BRAND_CONFIG.supportPhone}`}
-              className="inline-flex shrink-0 items-center gap-1.5 text-[13px] font-normal text-white transition-colors duration-200 hover:text-[#76c13e]"
+              className="inline-flex shrink-0 items-center gap-1.5 text-[13px] font-normal text-white transition-colors duration-200 hover:text-emerald-400"
             >
               <Phone className="h-3.5 w-3.5" />
               <span>{BRAND_CONFIG.supportPhone}</span>
             </a>
             <a
               href={`mailto:${BRAND_CONFIG.supportEmail}`}
-              className="hidden items-center gap-1.5 text-[13px] font-normal text-white transition-colors duration-200 hover:text-[#76c13e] sm:inline-flex"
+              className="hidden items-center gap-1.5 text-[13px] font-normal text-white transition-colors duration-200 hover:text-emerald-400 sm:inline-flex"
             >
               <Mail className="h-3.5 w-3.5" />
               <span>{BRAND_CONFIG.supportEmail}</span>
@@ -462,7 +472,7 @@ export function Header() {
                 aria-expanded={isLocationOpen}
                 className="inline-flex items-center gap-1.5 text-[13px] font-medium text-orange-200 transition-colors hover:text-white"
               >
-                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#76c13e]" />
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
                 <span className="max-w-[125px] truncate sm:max-w-[180px]">
                   {pillLabel}
                 </span>
@@ -497,7 +507,7 @@ export function Header() {
                             setPinInput(sanitizeDigits(e.target.value, 6));
                             setPinError(null);
                           }}
-                          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-medium text-navy-900 placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
+                          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-medium text-navy-900 placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
                         />
                         <button
                           type="submit"
@@ -521,7 +531,7 @@ export function Header() {
                           setIsLocationOpen(false);
                         }}
                         disabled={isDetecting}
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-cobalt-200 bg-cobalt-50 px-3 py-1.5 text-xs font-semibold text-cobalt-700 transition hover:bg-cobalt-100 disabled:opacity-60"
+                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-brand-200 bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-700 transition hover:bg-brand-100 disabled:opacity-60"
                       >
                         <LocateFixed className="h-3.5 w-3.5" />
                         {isDetecting ? "Detecting..." : "Detect my location"}
@@ -558,7 +568,7 @@ export function Header() {
                               className={cn(
                                 "flex flex-col items-start rounded-lg border px-2.5 py-1.5 text-left transition",
                                 selected
-                                  ? "border-cobalt-600 bg-cobalt-50 text-cobalt-900"
+                                  ? "border-brand-600 bg-brand-50 text-brand-900"
                                   : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
                               )}
                             >
@@ -584,7 +594,7 @@ export function Header() {
               onClick={() =>
                 openLeadModal({ serviceName: "General Compliance Consultation" })
               }
-              className="hidden items-center gap-1.5 rounded-full bg-[#42a239] px-3 py-1 text-[12px] font-semibold text-white transition hover:bg-[#388e30] md:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full bg-wa-600 px-3.5 py-1.5 text-[12px] font-semibold text-white transition hover:bg-wa-700 md:inline-flex"
             >
               <MessageCircle className="h-3.5 w-3.5" />
               <span>Talk on WhatsApp</span>
@@ -599,7 +609,7 @@ export function Header() {
       <div className="w-full border-b border-orange-200/80 bg-[#fffdfb] shadow-[0_2px_10px_rgba(240,105,6,0.08)]">
         <div className="mx-auto flex h-[66px] max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
           {/* Left: Brand Logo */}
-          <Link href="/" className="shrink-0 focus:outline-none">
+          <Link href="/" className="shrink-0 rounded-lg">
             <BrandLogo variant="dark" />
           </Link>
 
@@ -694,7 +704,7 @@ export function Header() {
 
                           <div
                             className={cn(
-                              "relative min-h-[275px] overflow-hidden rounded-[6px] border border-[#cccccc] bg-white p-[18px] pb-14 shadow-[0_10px_28px_rgba(0,0,0,0.16)]",
+                              "relative min-h-[275px] overflow-hidden rounded-2xl border border-border-subtle bg-white p-[18px] pb-14 shadow-[var(--shadow-elevated)]",
                               item.widthClass || "w-[440px]"
                             )}
                           >
@@ -720,9 +730,9 @@ export function Header() {
                                   {col.heading ? (
                                     <h3 className="mb-2 flex items-center gap-2 text-[12px] font-bold text-[#d95600]">
                                       {col.icon === "briefcase" ? (
-                                        <Briefcase className="h-4 w-4 shrink-0 text-[#42a239]" />
+                                        <Briefcase className="h-4 w-4 shrink-0 text-wa-600" />
                                       ) : (
-                                        <PieChart className="h-4 w-4 shrink-0 text-[#42a239]" />
+                                        <PieChart className="h-4 w-4 shrink-0 text-wa-600" />
                                       )}
                                       <span>{col.heading}</span>
                                     </h3>
@@ -741,7 +751,7 @@ export function Header() {
                                                   "Free Business Compliance Consultation",
                                               });
                                             }}
-                                            className="oli-link-swipe block w-full rounded-[3px] px-2.5 py-1 text-left text-[13.5px] font-normal leading-snug text-[#111111]"
+                                            className="oli-link-swipe block w-full rounded-lg px-2.5 py-1.5 text-left text-[13.5px] font-normal leading-snug text-navy-900"
                                           >
                                             {link.label}
                                           </button>
@@ -749,7 +759,7 @@ export function Header() {
                                           <Link
                                             href={link.href || "/services"}
                                             onClick={() => setOpenMenuId(null)}
-                                            className="oli-link-swipe block rounded-[3px] px-2.5 py-1 text-[13.5px] font-normal leading-snug text-[#111111]"
+                                            className="oli-link-swipe block rounded-lg px-2.5 py-1.5 text-[13.5px] font-normal leading-snug text-navy-900"
                                           >
                                             {link.label}
                                           </Link>
@@ -807,30 +817,30 @@ export function Header() {
                 showSecondaryNav ? "Back to Services Menu" : "More Links"
               }
               className={cn(
-                "ml-2.5 inline-flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-[4px] border border-[#e0e0e0] bg-white shadow-[0_4px_9px_rgba(0,0,0,0.18)] transition hover:shadow-[0_1px_3px_rgba(0,0,0,0.12)]",
+                "ml-2.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-white shadow-[var(--shadow-card)] transition hover:border-brand-300",
                 showSecondaryNav
-                  ? "text-[#ef6906]"
-                  : "text-[#67625f] hover:text-[#ef6906]"
+                  ? "text-brand-600"
+                  : "text-slate-600 hover:text-brand-600"
               )}
             >
               <MoreVertical className="h-[18px] w-[18px]" />
             </button>
           </div>
 
-          {/* Mobile Hamburger Button (Green 3-bar, matching reference) */}
+          {/* Mobile Hamburger Button */}
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen((v) => !v)}
             aria-label="Toggle navigation menu"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md text-[#42a239] hover:bg-emerald-50 lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-wa-600 hover:bg-wa-50 lg:hidden"
           >
             {isMobileMenuOpen ? (
               <X className="h-6 w-6" />
             ) : (
               <span className="flex flex-col gap-[5px]" aria-hidden="true">
-                <span className="block h-[3px] w-[26px] rounded-full bg-[#42a239]" />
-                <span className="block h-[3px] w-[26px] rounded-full bg-[#42a239]" />
-                <span className="block h-[3px] w-[26px] rounded-full bg-[#42a239]" />
+                <span className="block h-[3px] w-[24px] rounded-full bg-wa-600" />
+                <span className="block h-[3px] w-[24px] rounded-full bg-wa-600" />
+                <span className="block h-[3px] w-[24px] rounded-full bg-wa-600" />
               </span>
             )}
           </button>
@@ -885,9 +895,9 @@ export function Header() {
                           {col.heading ? (
                             <p className="mb-1 flex items-center gap-1.5 text-xs font-bold text-[#d95600]">
                               {col.icon === "briefcase" ? (
-                                <Briefcase className="h-3.5 w-3.5 text-[#42a239]" />
+                                <Briefcase className="h-3.5 w-3.5 text-wa-600" />
                               ) : (
-                                <PieChart className="h-3.5 w-3.5 text-[#42a239]" />
+                                <PieChart className="h-3.5 w-3.5 text-wa-600" />
                               )}
                               {col.heading}
                             </p>
@@ -905,14 +915,14 @@ export function Header() {
                                           "Free Business Compliance Consultation",
                                       });
                                     }}
-                                    className="block py-1 text-left text-xs text-slate-700 hover:text-[#ef6906]"
+                                    className="flex min-h-[44px] w-full items-center py-2 text-left text-sm text-slate-700 hover:text-brand-600"
                                   >
                                     {link.label}
                                   </button>
                                 ) : (
                                   <Link
                                     href={link.href || "/services"}
-                                    className="block py-1 text-xs text-slate-700 hover:text-[#ef6906]"
+                                    className="flex min-h-[44px] items-center py-2 text-sm text-slate-700 hover:text-brand-600"
                                   >
                                     {link.label}
                                   </Link>
@@ -938,7 +948,7 @@ export function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="rounded-lg bg-orange-50/70 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-orange-100/70"
+                  className="flex min-h-[44px] items-center rounded-xl bg-surface-tinted px-3 py-2 text-xs font-medium text-slate-700 hover:bg-brand-100/70"
                 >
                   {link.label}
                 </Link>
@@ -952,7 +962,7 @@ export function Header() {
               setIsMobileMenuOpen(false);
               openLeadModal({ serviceName: "General Compliance Consultation" });
             }}
-            className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#42a239] px-4 py-3 text-sm font-semibold text-white"
+            className="mt-4 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-wa-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-wa-700"
           >
             <MessageCircle className="h-4 w-4" />
             Talk on WhatsApp

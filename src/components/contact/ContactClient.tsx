@@ -98,7 +98,7 @@ export function ContactClient() {
                     setByPincode(clean);
                   }
                 }}
-                className="w-full rounded-xl border border-orange-200/90 px-3.5 py-2.5 text-sm font-medium text-navy-900 placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
+                className="w-full rounded-xl border border-orange-200/90 px-3.5 py-2.5 text-sm font-medium text-navy-900 placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
               />
             </div>
 
@@ -136,19 +136,19 @@ export function ContactClient() {
                 <span>{BRAND_CONFIG.hqAddress}</span>
               </p>
               <p className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-cobalt-400" />
+                <Phone className="h-4 w-4 shrink-0 text-brand-400" />
                 <a href={`tel:${BRAND_CONFIG.supportPhone}`} className="hover:text-white">
                   {BRAND_CONFIG.supportPhone}
                 </a>
               </p>
               <p className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-cobalt-400" />
+                <Mail className="h-4 w-4 shrink-0 text-brand-400" />
                 <a href={`mailto:${BRAND_CONFIG.supportEmail}`} className="hover:text-white">
                   {BRAND_CONFIG.supportEmail}
                 </a>
               </p>
               <p className="flex items-center gap-2.5">
-                <Clock className="h-4 w-4 shrink-0 text-cobalt-400" />
+                <Clock className="h-4 w-4 shrink-0 text-brand-400" />
                 <span>{BRAND_CONFIG.timings}</span>
               </p>
             </div>
@@ -225,7 +225,7 @@ export function ContactClient() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name"
-                      className="w-full rounded-xl border border-orange-200/90 px-3.5 py-2.5 text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
+                      className="w-full rounded-xl border border-orange-200/90 px-3.5 py-2.5 text-sm text-navy-900 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
                     />
                   </div>
                   <div>
@@ -242,7 +242,7 @@ export function ContactClient() {
                       value={mobile}
                       onChange={(e) => setMobile(sanitizeDigits(e.target.value, 10))}
                       placeholder="9876543210"
-                      className="w-full rounded-xl border border-orange-200/90 px-3.5 py-2.5 text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
+                      className="w-full rounded-xl border border-orange-200/90 px-3.5 py-2.5 text-sm text-navy-900 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
                     />
                   </div>
                 </div>
@@ -258,7 +258,7 @@ export function ContactClient() {
                     id="contact-topic"
                     value={topic}
                     onChange={(e) => setTopic(e.target.value)}
-                    className="w-full rounded-xl border border-orange-200/90 bg-white px-3.5 py-2.5 text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
+                    className="w-full rounded-xl border border-orange-200/90 bg-white px-3.5 py-2.5 text-sm text-navy-900 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
                   >
                     <option>GST / Tax Registration</option>
                     <option>Company / LLP / OPC Incorporation</option>
@@ -284,7 +284,7 @@ export function ContactClient() {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Share any timeline, notice deadline, or business structure question..."
-                    className="w-full rounded-xl border border-orange-200/90 px-3.5 py-2.5 text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
+                    className="w-full rounded-xl border border-orange-200/90 px-3.5 py-2.5 text-sm text-navy-900 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
                   />
                 </div>
 

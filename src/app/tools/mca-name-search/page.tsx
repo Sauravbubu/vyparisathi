@@ -99,7 +99,7 @@ export default function McaNameSearchPage() {
       <section className="border-b border-orange-200/70 bg-gradient-to-b from-orange-50/90 to-[#FFFBF5] py-10 sm:py-14">
         <div className="mx-auto grid max-w-5xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8">
           <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-cobalt-200 bg-cobalt-50 px-3 py-1 text-xs font-semibold text-cobalt-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
               <Sparkles className="h-3.5 w-3.5" />
               Free Founder Utility
             </span>
@@ -180,9 +180,9 @@ export default function McaNameSearchPage() {
         </section>
 
         {/* Next step cards */}
-        <section className="flex flex-col gap-4 rounded-2xl border border-cobalt-200 bg-cobalt-50/60 p-6 sm:flex-row sm:items-center sm:justify-between">
+        <section className="flex flex-col gap-4 rounded-2xl border border-brand-200 bg-brand-50/60 p-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
-            <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-cobalt-600" />
+            <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />
             <div>
               <h3 className="font-heading text-base font-bold text-navy-900">
                 Ready to incorporate after checking your name?

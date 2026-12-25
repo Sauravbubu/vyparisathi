@@ -47,13 +47,13 @@ export function SeoCoverageBand() {
   return (
     <section
       aria-labelledby="seo-overview-heading"
-      className="border-t border-orange-200/70 bg-[#FFFDFB] py-14 sm:py-16"
+      className="border-t border-border-subtle bg-surface-canvas py-14 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Brand & Value Overview */}
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-cobalt-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-cobalt-700 border border-cobalt-200">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-700 border border-brand-200">
               <ShieldCheck className="h-3.5 w-3.5" />
               Official Website · vyaparisathi.com
             </span>
@@ -96,7 +96,7 @@ export function SeoCoverageBand() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="inline-flex items-center gap-1.5 text-slate-600 transition hover:text-cobalt-700"
+                      className="inline-flex items-center gap-1.5 text-slate-600 transition hover:text-brand-700"
                     >
                       <ArrowRight className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
                       <span>{link.label}</span>
@@ -117,7 +117,7 @@ export function SeoCoverageBand() {
             </h3>
             <Link
               href="/locations"
-              className="text-xs font-semibold text-cobalt-600 hover:text-cobalt-800"
+              className="text-xs font-semibold text-brand-600 hover:text-brand-800"
             >
               Open Pincode Locator →
             </Link>
@@ -127,7 +127,7 @@ export function SeoCoverageBand() {
               <Link
                 key={st.stateCode}
                 href={st.stateCode === "OD" ? "/locations/odisha" : `/locations?state=${st.stateCode}`}
-                className="rounded-full border border-orange-200/70 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-cobalt-300 hover:bg-cobalt-50 hover:text-cobalt-800"
+                className="rounded-full border border-orange-200/70 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-800"
               >
                 {BRAND_CONFIG.name} {st.stateName}
               </Link>

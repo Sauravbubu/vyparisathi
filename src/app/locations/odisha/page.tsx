@@ -216,7 +216,7 @@ export default function OdishaLocationsPage() {
                   </p>
                   <p className="flex items-center gap-1.5">
                     <Phone className="h-3.5 w-3.5 text-slate-400" />
-                    <a href={`tel:${sp.phone}`} className="hover:text-cobalt-600">
+                    <a href={`tel:${sp.phone}`} className="hover:text-brand-600">
                       {sp.phone}
                     </a>
                   </p>
@@ -245,13 +245,13 @@ export default function OdishaLocationsPage() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="group rounded-2xl border border-orange-200/80 bg-white p-5 transition hover:-translate-y-0.5 hover:border-cobalt-400 hover:shadow-md hover:shadow-orange-200/40"
+                className="group rounded-2xl border border-orange-200/80 bg-white p-5 transition hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-md hover:shadow-orange-200/40"
               >
-                <h3 className="font-heading text-base font-bold text-navy-900 group-hover:text-cobalt-700">
+                <h3 className="font-heading text-base font-bold text-navy-900 group-hover:text-brand-700">
                   {item.title}
                 </h3>
                 <p className="mt-1.5 text-sm text-slate-600">{item.desc}</p>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-cobalt-600">
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-600">
                   View Full Guide <ArrowRight className="h-3.5 w-3.5" />
                 </span>
               </Link>
@@ -284,7 +284,7 @@ export default function OdishaLocationsPage() {
             </h2>
             <Link
               href="/services"
-              className="text-sm font-semibold text-cobalt-600 hover:text-cobalt-800"
+              className="text-sm font-semibold text-brand-600 hover:text-brand-800"
             >
               Browse All {SERVICES.length} Services →
             </Link>
@@ -294,7 +294,7 @@ export default function OdishaLocationsPage() {
               <Link
                 key={svc.slug}
                 href={`/services/${svc.slug}`}
-                className="flex items-center justify-between gap-2 rounded-xl border border-orange-200/70 bg-white px-4 py-3 text-sm font-semibold text-navy-900 transition hover:border-cobalt-300 hover:bg-cobalt-50/40 hover:text-cobalt-700"
+                className="flex items-center justify-between gap-2 rounded-xl border border-orange-200/70 bg-white px-4 py-3 text-sm font-semibold text-navy-900 transition hover:border-brand-300 hover:bg-brand-50/40 hover:text-brand-700"
               >
                 <span className="truncate">{svc.title}</span>
                 <ArrowRight className="h-4 w-4 shrink-0 text-emerald-600" />

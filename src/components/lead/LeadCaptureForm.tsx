@@ -241,14 +241,14 @@ export function LeadCaptureForm({
       noValidate
     >
       {proposedCompanyName ? (
-        <div className="flex items-start justify-between gap-2 rounded-xl border border-cobalt-200 bg-cobalt-50 px-3.5 py-2.5 text-xs">
+        <div className="flex items-start justify-between gap-2 rounded-xl border border-brand-200 bg-brand-50 px-3.5 py-2.5 text-xs">
           <div className="flex items-start gap-2">
-            <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-cobalt-600" />
+            <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
             <div>
-              <p className="font-semibold text-cobalt-900">
+              <p className="font-semibold text-brand-900">
                 Proposed Company Name
               </p>
-              <p className="font-medium text-cobalt-700">
+              <p className="font-medium text-brand-700">
                 {proposedCompanyName}
               </p>
             </div>
@@ -257,7 +257,7 @@ export function LeadCaptureForm({
             <button
               type="button"
               onClick={onClearProposedName}
-              className="text-[11px] font-semibold text-cobalt-700 underline hover:text-cobalt-900"
+              className="text-[11px] font-semibold text-brand-700 underline hover:text-brand-900"
             >
               Remove
             </button>
@@ -284,7 +284,7 @@ export function LeadCaptureForm({
             setFullName(e.target.value);
             setFormError(null);
           }}
-          className="w-full rounded-xl border border-orange-200/90 bg-white px-3.5 py-2.5 text-sm font-medium text-navy-900 placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
+          className="w-full rounded-xl border border-orange-200/90 bg-white px-3.5 py-2.5 text-sm font-medium text-navy-900 placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
         />
       </div>
 
@@ -312,7 +312,7 @@ export function LeadCaptureForm({
               setMobile(sanitizeDigits(e.target.value, 10));
               setFormError(null);
             }}
-            className="w-full rounded-xl border border-orange-200/90 bg-white py-2.5 pl-11 pr-3 text-sm font-medium text-navy-900 placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
+            className="w-full rounded-xl border border-orange-200/90 bg-white py-2.5 pl-11 pr-3 text-sm font-medium text-navy-900 placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
           />
         </div>
       </div>
@@ -333,7 +333,7 @@ export function LeadCaptureForm({
           placeholder="e.g., 751007, 400051, 560038"
           value={pincode}
           onChange={(e) => handlePincodeChange(e.target.value)}
-          className="w-full rounded-xl border border-orange-200/90 bg-white px-3.5 py-2.5 text-sm font-medium tracking-wider text-navy-900 placeholder:tracking-normal placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
+          className="w-full rounded-xl border border-orange-200/90 bg-white px-3.5 py-2.5 text-sm font-medium tracking-wider text-navy-900 placeholder:tracking-normal placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
         />
 
         {matchedBranch ? (
@@ -369,7 +369,7 @@ export function LeadCaptureForm({
             <button
               type="button"
               onClick={() => setAadhaarFocused((prev) => !prev)}
-              className="text-[11px] font-semibold text-cobalt-600 hover:text-cobalt-800"
+              className="text-[11px] font-semibold text-brand-600 hover:text-brand-800"
             >
               {aadhaarFocused ? "Mask" : "Edit"}
             </button>
@@ -386,7 +386,7 @@ export function LeadCaptureForm({
             onFocus={() => setAadhaarFocused(true)}
             onBlur={() => setAadhaarFocused(false)}
             onChange={(e) => handleAadhaarChange(e.target.value)}
-            className="w-full rounded-xl border border-orange-200/90 bg-white px-3.5 py-2.5 pr-9 font-mono text-sm font-medium tracking-[0.12em] text-navy-900 placeholder:font-sans placeholder:tracking-normal placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15"
+            className="w-full rounded-xl border border-orange-200/90 bg-white px-3.5 py-2.5 pr-9 font-mono text-sm font-medium tracking-[0.12em] text-navy-900 placeholder:font-sans placeholder:tracking-normal placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
           />
           <Lock className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-600" />
         </div>

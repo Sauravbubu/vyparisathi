@@ -101,12 +101,12 @@ export function GeoHero() {
       >
         {isPaused ? (
           <>
-            <Play className="h-3 w-3 text-cobalt-600" />
+            <Play className="h-3 w-3 text-brand-600" />
             <span>Play</span>
           </>
         ) : (
           <>
-            <Pause className="h-3 w-3 text-cobalt-600" />
+            <Pause className="h-3 w-3 text-brand-600" />
             <span>Pause</span>
           </>
         )}
@@ -128,7 +128,7 @@ export function GeoHero() {
                 {trustBadgeText}
               </span>
               {isLocalized ? (
-                <span className="inline-flex items-center gap-1 rounded-full border border-cobalt-200 bg-cobalt-50 px-2.5 py-1 text-[11px] font-semibold text-cobalt-700">
+                <span className="inline-flex items-center gap-1 rounded-full border border-brand-200 bg-brand-50 px-2.5 py-1 text-[11px] font-semibold text-brand-700">
                   <MapPin className="h-3 w-3" />
                   {languageLabel} Support Available
                 </span>
@@ -143,12 +143,12 @@ export function GeoHero() {
               transition={{ duration: 0.3 }}
               className="mt-5"
             >
-              <p className="font-heading text-lg font-bold text-cobalt-600 sm:text-xl">
+              <p className="font-heading text-lg font-bold text-brand-600 sm:text-xl">
                 {greeting}
               </p>
               <h1 className="mt-1.5 font-heading text-3xl font-extrabold leading-[1.12] tracking-tight text-navy-900 sm:text-5xl">
                 Aap business badhaiye.{" "}
-                <span className="text-cobalt-600">
+                <span className="text-brand-600">
                   Paperwork hamare saath chhodiye.
                 </span>
               </h1>
@@ -171,7 +171,7 @@ export function GeoHero() {
                   <Link
                     key={tag.label}
                     href={`/services?q=${encodeURIComponent(tag.query)}`}
-                    className="rounded-full border border-orange-200/80 bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700 shadow-xs backdrop-blur-xs transition hover:border-cobalt-300 hover:bg-cobalt-50 hover:text-cobalt-700"
+                    className="rounded-full border border-orange-200/80 bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700 shadow-xs backdrop-blur-xs transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
                   >
                     {tag.label}
                   </Link>
@@ -193,9 +193,9 @@ export function GeoHero() {
               </button>
               <Link
                 href="/tools/mca-name-search"
-                className="inline-flex items-center gap-2 rounded-xl border border-orange-200 bg-white/90 px-5 py-3 text-sm font-semibold text-navy-900 backdrop-blur-xs transition hover:border-cobalt-600 hover:text-cobalt-700"
+                className="inline-flex items-center gap-2 rounded-xl border border-orange-200 bg-white/90 px-5 py-3 text-sm font-semibold text-navy-900 backdrop-blur-xs transition hover:border-brand-600 hover:text-brand-700"
               >
-                <Sparkles className="h-4 w-4 text-cobalt-600" />
+                <Sparkles className="h-4 w-4 text-brand-600" />
                 Check Company Name
                 <ArrowRight className="h-4 w-4" />
               </Link>
@@ -209,32 +209,27 @@ export function GeoHero() {
             transition={{ duration: 0.45, delay: 0.08 }}
             className="lg:col-span-5"
           >
-            <div className="overflow-hidden rounded-3xl border border-orange-200/90 bg-white/95 shadow-xl shadow-orange-900/10 backdrop-blur-md">
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-orange-50">
+            <div className="overflow-hidden rounded-2xl border border-border-subtle bg-white/95 shadow-[var(--shadow-elevated)] backdrop-blur-md">
+              <div className="p-6">
+              <div className="flex items-start gap-3.5 border-b border-brand-100 pb-4">
                 <img
                   src="/images/hero-phygital-office.jpg"
-                  alt="Indian Chartered Accountant advising an entrepreneur at a modern local service point"
+                  alt="Vyapari Sathi local service desk"
                   loading="eager"
-                  className="h-full w-full object-cover object-center"
+                  className="h-14 w-14 shrink-0 rounded-xl border border-border-subtle object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-950/65 via-navy-950/10 to-transparent" />
-                <span className="absolute bottom-3 left-4 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-navy-950/55 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  Digital Speed · Local Office Trust
-                </span>
-              </div>
-
-              <div className="p-6">
-              <div className="flex items-center justify-between border-b border-orange-100 pb-4">
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-cobalt-600">
-                    Your Matched Service Point
-                  </p>
-                  <h2 className="mt-0.5 font-heading text-lg font-bold text-navy-900">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-wa-50 px-2 py-0.5 text-[11px] font-bold text-wa-700">
+                      <span className="h-1.5 w-1.5 rounded-full bg-wa-500" />
+                      Active Local Desk
+                    </span>
+                  </div>
+                  <h2 className="mt-1 truncate font-heading text-lg font-bold text-navy-900">
                     {matchedBranch.name}
                   </h2>
                 </div>
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-cobalt-50 text-cobalt-600">
+                <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 sm:flex">
                   <Building2 className="h-5 w-5" />
                 </span>
               </div>
@@ -251,16 +246,16 @@ export function GeoHero() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5 pt-1">
-                  <div className="rounded-xl border border-orange-100 bg-orange-50/60 p-3">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                  <div className="rounded-xl border border-border-subtle bg-surface-tinted p-3">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                       Languages
                     </p>
                     <p className="mt-0.5 text-xs font-bold text-navy-900">
                       {matchedBranch.languages.slice(0, 3).join(", ")}
                     </p>
                   </div>
-                  <div className="rounded-xl border border-orange-100 bg-orange-50/60 p-3">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                  <div className="rounded-xl border border-border-subtle bg-surface-tinted p-3">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                       Network Reach
                     </p>
                     <p className="mt-0.5 text-xs font-bold text-navy-900">
@@ -290,14 +285,14 @@ export function GeoHero() {
                   href={directWaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-navy-800"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-wa-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-wa-700"
                 >
-                  <MessageCircle className="h-4 w-4 text-emerald-400" />
+                  <MessageCircle className="h-4 w-4 text-white" />
                   Chat with {matchedBranch.city} Center
                 </a>
                 <Link
                   href="/locations"
-                  className="inline-flex w-full items-center justify-center gap-1 rounded-xl px-4 py-1.5 text-xs font-semibold text-cobalt-600 hover:bg-cobalt-50"
+                  className="inline-flex w-full items-center justify-center gap-1 rounded-xl px-4 py-1.5 text-xs font-semibold text-brand-600 hover:bg-brand-50"
                 >
                   Explore all {TOTAL_STATES_COVERED}+ state service points
                   <ArrowRight className="h-3.5 w-3.5" />

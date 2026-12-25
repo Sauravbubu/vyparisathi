@@ -90,12 +90,12 @@ export function LeadCaptureModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="relative z-10 max-h-[92vh] w-full max-w-md overflow-y-auto rounded-2xl border border-orange-200/80 bg-white shadow-2xl"
+            className="relative z-10 max-h-[92vh] w-full max-w-md overflow-y-auto rounded-2xl border border-border-subtle bg-white shadow-[var(--shadow-modal)]"
           >
             {showDoubtRecovery ? (
               /* Drop-off / Doubt Recovery Popup */
               <div className="p-6 text-center">
-                <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-cobalt-50 text-cobalt-600">
+                <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand-600">
                   <HelpCircle className="h-6 w-6" />
                 </div>
                 <h3 className="font-heading text-xl font-bold text-navy-900">

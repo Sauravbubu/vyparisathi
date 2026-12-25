@@ -101,7 +101,7 @@ export function McaNameSearchWidget({
         isBanner
           ? "border-navy-800 bg-navy-900 p-6 text-white shadow-xl sm:p-8 lg:p-10"
           : isEmbedded
-          ? "border-cobalt-200 bg-gradient-to-br from-cobalt-50/70 to-white p-5 sm:p-6"
+          ? "border-brand-200 bg-gradient-to-br from-brand-50/70 to-white p-5 sm:p-6"
           : "border-orange-200/80 bg-white p-6 shadow-sm shadow-orange-100/50 sm:p-8"
       )}
     >
@@ -111,8 +111,8 @@ export function McaNameSearchWidget({
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider",
               isBanner
-                ? "bg-cobalt-600/20 text-cobalt-300 border border-cobalt-500/30"
-                : "bg-cobalt-50 text-cobalt-700 border border-cobalt-200"
+                ? "bg-brand-600/20 text-brand-300 border border-brand-500/30"
+                : "bg-brand-50 text-brand-700 border border-brand-200"
             )}
           >
             <Sparkles className="h-3.5 w-3.5" />
@@ -166,7 +166,7 @@ export function McaNameSearchWidget({
                 "rounded-full px-3.5 py-1.5 text-xs font-semibold transition border",
                 entityType === opt.value
                   ? isBanner
-                    ? "bg-cobalt-600 border-cobalt-500 text-white"
+                    ? "bg-brand-600 border-brand-500 text-white"
                     : "bg-navy-900 border-navy-900 text-white"
                   : isBanner
                   ? "bg-navy-800 border-navy-700 text-slate-300 hover:border-slate-500"
@@ -189,13 +189,13 @@ export function McaNameSearchWidget({
                 setError(null);
               }}
               placeholder="e.g., Kalinga Tech, Nova Foods, Zenith Logistics..."
-              className="w-full rounded-xl border border-orange-200/90 bg-white py-3 pl-10 pr-4 text-sm font-medium text-navy-900 placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/20"
+              className="w-full rounded-xl border border-orange-200/90 bg-white py-3 pl-10 pr-4 text-sm font-medium text-navy-900 placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20"
             />
           </div>
           <button
             type="submit"
             disabled={isLoading}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-cobalt-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-cobalt-700 disabled:opacity-70"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 disabled:opacity-70"
           >
             {isLoading ? (
               <>
