@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -9,6 +9,8 @@ import {
   CheckCircle2,
   MapPin,
   MessageCircle,
+  Pause,
+  Play,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
@@ -31,6 +33,33 @@ export function GeoHero() {
     languageLabel,
   } = useLocation();
   const { openLeadModal } = useLeadModal();
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.pause();
+      setIsPaused(true);
+      return;
+    }
+    video.muted = true;
+    video.play().catch(() => {});
+  }, []);
+
+  const toggleVideoPlayback = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.muted = true;
+      video.play().catch(() => {});
+      setIsPaused(false);
+    } else {
+      video.pause();
+      setIsPaused(true);
+    }
+  };
 
   const trustBadgeText = isLocalized
     ? `${activeCentersCount} Physical Service ${
@@ -41,14 +70,49 @@ export function GeoHero() {
   const directWaUrl = buildBranchDirectWhatsAppUrl(matchedBranch, pincode);
 
   return (
-    <section className="relative overflow-hidden border-b border-orange-200/70 bg-gradient-to-b from-orange-100/70 via-orange-50/60 to-[#FFFDFB]">
-      {/* Subtle grid background */}
+    <section className="relative overflow-hidden border-b border-orange-200/70 bg-[#FFF7ED]">
+      {/* Full-bleed muted ambient compliance video */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#f069061a_1px,transparent_1px),linear-gradient(to_bottom,#f069061a_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_70%_55%_at_50%_0%,#000_60%,transparent_100%)]"
-      />
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <video
+          ref={videoRef}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster="/images/hero-video-poster.jpg"
+          className="h-full w-full scale-[1.03] object-cover object-center opacity-55"
+        >
+          <source src="/videos/hero-compliance.mp4" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#FFF7ED]/90 via-[#FFFBF6]/78 to-[#FFF7ED]/62" />
+        <div className="absolute inset-0 bg-gradient-to-b from-orange-100/30 via-transparent to-[#FFFDFB]/92" />
+      </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-6 sm:pb-20 sm:pt-14 lg:px-8">
+      {/* Subtle ambient video toggle */}
+      <button
+        type="button"
+        onClick={toggleVideoPlayback}
+        aria-label={isPaused ? "Play background video" : "Pause background video"}
+        className="hidden sm:inline-flex absolute bottom-4 right-4 z-20 items-center gap-1.5 rounded-full border border-orange-200/80 bg-white/80 px-3 py-1.5 text-[11px] font-semibold text-navy-900 backdrop-blur-md shadow-xs transition hover:bg-white"
+      >
+        {isPaused ? (
+          <>
+            <Play className="h-3 w-3 text-cobalt-600" />
+            <span>Play</span>
+          </>
+        ) : (
+          <>
+            <Pause className="h-3 w-3 text-cobalt-600" />
+            <span>Pause</span>
+          </>
+        )}
+      </button>
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-6 sm:pb-20 sm:pt-14 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Hero Column */}
           <div className="lg:col-span-7">
@@ -107,7 +171,7 @@ export function GeoHero() {
                   <Link
                     key={tag.label}
                     href={`/services?q=${encodeURIComponent(tag.query)}`}
-                    className="rounded-full border border-orange-200/80 bg-white px-3 py-1 text-xs font-semibold text-slate-700 shadow-xs transition hover:border-cobalt-300 hover:bg-cobalt-50 hover:text-cobalt-700"
+                    className="rounded-full border border-orange-200/80 bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700 shadow-xs backdrop-blur-xs transition hover:border-cobalt-300 hover:bg-cobalt-50 hover:text-cobalt-700"
                   >
                     {tag.label}
                   </Link>
@@ -129,7 +193,7 @@ export function GeoHero() {
               </button>
               <Link
                 href="/tools/mca-name-search"
-                className="inline-flex items-center gap-2 rounded-xl border border-orange-200 bg-white px-5 py-3 text-sm font-semibold text-navy-900 transition hover:border-cobalt-600 hover:text-cobalt-700"
+                className="inline-flex items-center gap-2 rounded-xl border border-orange-200 bg-white/90 px-5 py-3 text-sm font-semibold text-navy-900 backdrop-blur-xs transition hover:border-cobalt-600 hover:text-cobalt-700"
               >
                 <Sparkles className="h-4 w-4 text-cobalt-600" />
                 Check Company Name
@@ -145,7 +209,7 @@ export function GeoHero() {
             transition={{ duration: 0.45, delay: 0.08 }}
             className="lg:col-span-5"
           >
-            <div className="overflow-hidden rounded-3xl border border-orange-200/80 bg-white shadow-xl shadow-orange-200/40">
+            <div className="overflow-hidden rounded-3xl border border-orange-200/90 bg-white/95 shadow-xl shadow-orange-900/10 backdrop-blur-md">
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-orange-50">
                 <img
                   src="/images/hero-phygital-office.jpg"
