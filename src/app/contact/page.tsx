@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { BRAND_CONFIG } from "@/config/brand";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 import { ContactClient } from "@/components/contact/ContactClient";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 
 export const metadata: Metadata = buildPageMetadata({
   title: `Contact ${BRAND_CONFIG.name} — Pincode Desk Finder & WhatsApp Support`,
@@ -43,12 +44,14 @@ export default function ContactPage() {
             </p>
           </div>
           <div className="lg:col-span-5">
-            <div className="aspect-[3/2] overflow-hidden rounded-2xl border border-orange-200/80 bg-white shadow-sm shadow-orange-100/50">
-              <img
-                src="/images/contact-local-desk.jpg"
+            <div className="relative aspect-[3/2] overflow-hidden rounded-2xl border border-orange-200/80 bg-white shadow-sm shadow-orange-100/50">
+              <OptimizedImage
+                src="/images/contact-local-desk.webp"
                 alt="Welcoming local Indian business compliance service desk with a relationship manager"
-                loading="eager"
-                className="h-full w-full object-cover object-top"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover object-top"
               />
             </div>
           </div>

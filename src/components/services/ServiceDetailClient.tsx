@@ -18,6 +18,7 @@ import { LeadCaptureForm } from "@/components/lead/LeadCaptureForm";
 import { McaNameSearchWidget } from "@/components/mca/McaNameSearchWidget";
 import { ServiceCard } from "@/components/services/ServiceCard";
 import { getServiceArtwork } from "@/lib/serviceArtwork";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { cn, formatINR } from "@/lib/utils";
 
 interface ServiceDetailClientProps {
@@ -125,12 +126,14 @@ export function ServiceDetailClient({
 
               {/* Category Editorial Artwork */}
               <div className="mt-5 overflow-hidden rounded-2xl border border-orange-200/70 bg-orange-50/50 shadow-xs">
-                <div className="aspect-[16/9] w-full overflow-hidden sm:aspect-[21/9]">
-                  <img
+                <div className="relative aspect-[16/9] w-full overflow-hidden sm:aspect-[21/9]">
+                  <OptimizedImage
                     src={artwork.src}
                     alt={artwork.alt}
-                    loading="eager"
-                    className="h-full w-full object-cover"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 66vw"
+                    className="object-cover"
                   />
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-orange-100 bg-white px-4 py-2.5">

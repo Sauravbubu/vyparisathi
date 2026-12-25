@@ -19,6 +19,7 @@ import { TOTAL_STATES_COVERED } from "@/data/locations";
 import { useLocation } from "@/context/LocationContext";
 import { useLeadModal } from "@/context/LeadModalContext";
 import { PredictiveSearchBar } from "@/components/search/PredictiveSearchBar";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { buildBranchDirectWhatsAppUrl } from "@/lib/whatsapp";
 
 export function GeoHero() {
@@ -76,20 +77,28 @@ export function GeoHero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
+        <OptimizedImage
+          src="/images/hero-video-poster.webp"
+          alt="Business contract signing workspace"
+          fill
+          priority
+          sizes="100vw"
+          className="scale-[1.03] object-cover object-center opacity-50"
+        />
         <video
           ref={videoRef}
           autoPlay
           muted
           loop
           playsInline
-          preload="auto"
-          poster="/images/hero-video-poster.jpg"
-          className="h-full w-full scale-[1.03] object-cover object-center opacity-55"
+          preload="metadata"
+          poster="/images/hero-video-poster.webp"
+          className="absolute inset-0 h-full w-full scale-[1.03] object-cover object-center opacity-55"
         >
           <source src="/videos/hero-compliance.mp4" type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#FFF7ED]/90 via-[#FFFBF6]/78 to-[#FFF7ED]/62" />
-        <div className="absolute inset-0 bg-gradient-to-b from-orange-100/30 via-transparent to-[#FFFDFB]/92" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_85%_80%_at_30%_45%,rgba(255,247,237,0.94)_0%,rgba(255,251,247,0.80)_58%,rgba(255,245,235,0.68)_100%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-brand-100/25 via-transparent to-surface-canvas/95" />
       </div>
 
       {/* Subtle ambient video toggle */}
@@ -202,7 +211,7 @@ export function GeoHero() {
             </div>
           </div>
 
-          {/* Right Phygital Trust Card */}
+          {/* Right Code-Rendered Phygital Proof & Deliverable Card */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -210,42 +219,87 @@ export function GeoHero() {
             className="lg:col-span-5"
           >
             <div className="overflow-hidden rounded-2xl border border-border-subtle bg-white/95 shadow-[var(--shadow-elevated)] backdrop-blur-md">
-              <div className="p-6">
-              <div className="flex items-start gap-3.5 border-b border-brand-100 pb-4">
-                <img
-                  src="/images/hero-phygital-office.jpg"
-                  alt="Vyapari Sathi local service desk"
-                  loading="eager"
-                  className="h-14 w-14 shrink-0 rounded-xl border border-border-subtle object-cover object-center"
-                />
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-wa-50 px-2 py-0.5 text-[11px] font-bold text-wa-700">
-                      <span className="h-1.5 w-1.5 rounded-full bg-wa-500" />
-                      Active Local Desk
-                    </span>
-                  </div>
-                  <h2 className="mt-1 truncate font-heading text-lg font-bold text-navy-900">
-                    {matchedBranch.name}
-                  </h2>
+              {/* High-contrast Navy Local Desk Verification Header */}
+              <div className="bg-navy-900 px-5 py-4 text-white">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    WhatsApp Advisor Online
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-300">
+                    <ShieldCheck className="h-3.5 w-3.5" />
+                    Verified Desk
+                  </span>
                 </div>
-                <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 sm:flex">
-                  <Building2 className="h-5 w-5" />
-                </span>
+                <div className="mt-3 flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <h2 className="truncate font-heading text-lg font-extrabold text-white">
+                      {matchedBranch.name}
+                    </h2>
+                    <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-300">
+                      <MapPin className="h-3.5 w-3.5 shrink-0 text-brand-400" />
+                      <span className="truncate">
+                        {isLocalized
+                          ? `${city}, ${stateName}`
+                          : "Laxmisagar, Bhubaneswar HQ"}
+                      </span>
+                    </p>
+                  </div>
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-brand-300">
+                    <Building2 className="h-5 w-5" />
+                  </span>
+                </div>
               </div>
 
-              <div className="mt-4 space-y-3 text-sm">
-                <div className="flex items-start gap-2.5 text-slate-600">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                  <div>
-                    <p className="font-semibold text-navy-900">
-                      {isLocalized ? `${city}, ${stateName}` : "Pan-India Desk (Bhubaneswar HQ)"}
-                    </p>
-                    <p className="text-xs text-slate-500">{matchedBranch.address}</p>
+              <div className="p-5">
+                {/* Retina-Crisp Mini Official Deliverables Preview */}
+                <div>
+                  <p className="mb-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    Official Deliverables You Get
+                  </p>
+                  <div className="space-y-2">
+                    {[
+                      {
+                        title: "GSTIN (Form REG-06)",
+                        sub: "State Code 21 / Pan-India",
+                        badge: "Verified",
+                      },
+                      {
+                        title: "MCA Incorporation (CIN)",
+                        sub: "SPICe+ · COI + PAN + TAN",
+                        badge: "ROC Ready",
+                      },
+                      {
+                        title: "Trademark (Form TM-A)",
+                        sub: "™ Symbol in 24–48 Hrs",
+                        badge: "IP India",
+                      },
+                    ].map((row) => (
+                      <div
+                        key={row.title}
+                        className="flex items-center justify-between gap-2 rounded-xl border border-border-subtle bg-surface-canvas px-3.5 py-2.5"
+                      >
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-wa-600" />
+                          <div className="min-w-0">
+                            <p className="truncate font-heading text-xs font-bold text-navy-900">
+                              {row.title}
+                            </p>
+                            <p className="truncate text-[11px] text-slate-500">
+                              {row.sub}
+                            </p>
+                          </div>
+                        </div>
+                        <span className="shrink-0 rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-bold text-brand-700">
+                          {row.badge}
+                        </span>
+                      </div>
+                    ))}
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2.5 pt-1">
+                {/* Local Trust Strip */}
+                <div className="mt-4 grid grid-cols-2 gap-2.5">
                   <div className="rounded-xl border border-border-subtle bg-surface-tinted p-3">
                     <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                       Languages
@@ -264,40 +318,29 @@ export function GeoHero() {
                   </div>
                 </div>
 
-                <ul className="space-y-2 pt-1 text-xs text-slate-600">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-                    No upfront payment gateway — exact quote first
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-                    Dedicated local relationship manager
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
-                    Aadhaar masked &amp; DPDP Act 2023 aligned
-                  </li>
-                </ul>
-              </div>
+                <p className="mt-3 flex items-center gap-1.5 text-[11px] text-slate-500">
+                  <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-wa-600" />
+                  No upfront payment gateway · Aadhaar masked (DPDP aligned)
+                </p>
 
-              <div className="mt-5 flex flex-col gap-2">
-                <a
-                  href={directWaUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-wa-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-wa-700"
-                >
-                  <MessageCircle className="h-4 w-4 text-white" />
-                  Chat with {matchedBranch.city} Center
-                </a>
-                <Link
-                  href="/locations"
-                  className="inline-flex w-full items-center justify-center gap-1 rounded-xl px-4 py-1.5 text-xs font-semibold text-brand-600 hover:bg-brand-50"
-                >
-                  Explore all {TOTAL_STATES_COVERED}+ state service points
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
+                <div className="mt-4 flex flex-col gap-2">
+                  <a
+                    href={directWaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-wa-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-wa-700"
+                  >
+                    <MessageCircle className="h-4 w-4 text-white" />
+                    Chat with {matchedBranch.city} Center
+                  </a>
+                  <Link
+                    href="/locations"
+                    className="inline-flex w-full items-center justify-center gap-1 rounded-xl px-4 py-1.5 text-xs font-semibold text-brand-600 hover:bg-brand-50"
+                  >
+                    Explore all {TOTAL_STATES_COVERED}+ state service points
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
               </div>
             </div>
           </motion.div>

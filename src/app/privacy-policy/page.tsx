@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Lock, ShieldCheck } from "lucide-react";
 import { BRAND_CONFIG } from "@/config/brand";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy & DPDP Act Compliance",
@@ -38,12 +39,14 @@ export default function PrivacyPolicyPage() {
             </p>
           </div>
           <div className="lg:col-span-4">
-            <div className="aspect-[3/2] overflow-hidden rounded-2xl border border-orange-200/80 bg-white shadow-xs">
-              <img
-                src="/images/privacy-dpdp-shield.jpg"
+            <div className="relative aspect-[3/2] overflow-hidden rounded-2xl border border-orange-200/80 bg-white shadow-xs">
+              <OptimizedImage
+                src="/images/privacy-dpdp-shield.webp"
                 alt="Geometric security shield illustration with emerald padlock core representing Aadhaar masking and DPDP privacy"
-                loading="eager"
-                className="h-full w-full object-cover"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 33vw"
+                className="object-cover"
               />
             </div>
           </div>

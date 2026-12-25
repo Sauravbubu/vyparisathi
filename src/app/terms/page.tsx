@@ -2,6 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { BRAND_CONFIG } from "@/config/brand";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Terms of Service",
@@ -33,12 +34,14 @@ export default function TermsPage() {
             </p>
           </div>
           <div className="lg:col-span-4">
-            <div className="aspect-[16/9] overflow-hidden rounded-2xl border border-orange-200/80 bg-white shadow-xs">
-              <img
-                src="/images/cat-licenses-trademark-iso.jpg"
+            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-orange-200/80 bg-white shadow-xs">
+              <OptimizedImage
+                src="/images/cat-licenses-trademark-iso.webp"
                 alt="Editorial legal-tech illustration of compliance shield, medallion, and brand emblem"
-                loading="eager"
-                className="h-full w-full object-cover"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 33vw"
+                className="object-cover"
               />
             </div>
           </div>

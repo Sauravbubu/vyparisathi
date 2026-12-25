@@ -21,6 +21,7 @@ import {
 } from "@/lib/seo";
 import { LeadCaptureForm } from "@/components/lead/LeadCaptureForm";
 import { FaqAccordion } from "@/components/seo/FaqAccordion";
+import { DeliverablePreview } from "@/components/seo/DeliverablePreview";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "GST Registration in Bhubaneswar & Odisha — Online Filing by Vyapari Sathi",
@@ -244,6 +245,8 @@ export default function GstRegistrationBhubaneswarPage() {
                 </p>
               </div>
             </div>
+
+            <DeliverablePreview variant="gst-odisha" />
 
             <section>
               <h2 className="font-heading text-xl font-bold text-navy-900 sm:text-2xl">

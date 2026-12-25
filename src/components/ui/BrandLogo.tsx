@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { BRAND_CONFIG } from "@/config/brand";
 import { cn } from "@/lib/utils";
 
@@ -12,7 +13,7 @@ export function BrandLogo({ variant = "dark", className }: BrandLogoProps) {
 
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <img
+      <Image
         src={
           isLightHeader
             ? "/images/logo-emblem.png"
@@ -21,6 +22,7 @@ export function BrandLogo({ variant = "dark", className }: BrandLogoProps) {
         alt={`${BRAND_CONFIG.name} emblem`}
         width={44}
         height={44}
+        priority
         className="h-10 w-10 shrink-0 object-contain sm:h-11 sm:w-11"
       />
 

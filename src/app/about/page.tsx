@@ -14,6 +14,7 @@ import {
 import { BRAND_CONFIG } from "@/config/brand";
 import { TOTAL_SERVICE_POINTS, TOTAL_STATES_COVERED } from "@/data/locations";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 
 export const metadata: Metadata = buildPageMetadata({
   title: `About ${BRAND_CONFIG.name} — Phygital Compliance Network Across 20+ States`,
@@ -83,12 +84,14 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="lg:col-span-6">
-            <div className="aspect-[16/9] overflow-hidden rounded-2xl border border-white/15 bg-navy-950 shadow-2xl">
-              <img
-                src="/images/about-team-phygital.jpg"
+            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-white/15 bg-navy-950 shadow-2xl">
+              <OptimizedImage
+                src="/images/about-team-phygital.webp"
                 alt="Diverse team of Indian Chartered Accountants, Company Secretary, and compliance advisors collaborating in a modern office"
-                loading="eager"
-                className="h-full w-full object-cover"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
               />
             </div>
           </div>
@@ -119,12 +122,13 @@ export default function AboutPage() {
           Indian business laws vary by state — from MOA stamp duties and Shop &amp; Establishment (Gumasta) norms to municipal Trade Licenses and regional language notices.
         </p>
 
-        <div className="mt-6 aspect-[16/9] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-xs sm:aspect-[21/9]">
-          <img
-            src="/images/hero-phygital-office.jpg"
+        <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-2xl border border-border-subtle bg-surface-tinted shadow-xs sm:aspect-[21/9]">
+          <OptimizedImage
+            src="/images/hero-phygital-office.webp"
             alt="In-person consultation at a modern local Indian business compliance desk"
-            loading="lazy"
-            className="h-full w-full object-cover object-center"
+            fill
+            sizes="(max-width: 1024px) 100vw, 1024px"
+            className="object-cover object-center"
           />
         </div>
 

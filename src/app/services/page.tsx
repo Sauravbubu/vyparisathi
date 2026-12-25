@@ -9,6 +9,7 @@ import {
 } from "@/lib/seo";
 import { ServicesDirectoryClient } from "@/components/services/ServicesDirectoryClient";
 import { ServicesGridSkeleton } from "@/components/ui/Skeleton";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "All Business, GST, Tax & Legal Compliance Services in India",
@@ -57,12 +58,14 @@ export default function ServicesPage() {
             </p>
           </div>
           <div className="lg:col-span-5">
-            <div className="aspect-[16/9] overflow-hidden rounded-2xl border border-orange-200/80 bg-white shadow-sm shadow-orange-100/50">
-              <img
-                src="/images/services-directory-hero.jpg"
+            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-orange-200/80 bg-white shadow-sm shadow-orange-100/50">
+              <OptimizedImage
+                src="/images/services-directory-hero.webp"
                 alt="Isometric illustration of legal compliance folders, corporate building, verified shield, and bar chart"
-                loading="eager"
-                className="h-full w-full object-cover"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover"
               />
             </div>
           </div>

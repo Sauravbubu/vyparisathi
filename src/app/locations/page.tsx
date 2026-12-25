@@ -14,6 +14,7 @@ import {
 } from "@/lib/seo";
 import { LocationsExplorerClient } from "@/components/locations/LocationsExplorerClient";
 import { LocationsGridSkeleton } from "@/components/ui/Skeleton";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 
 export const metadata: Metadata = buildPageMetadata({
   title: `${BRAND_CONFIG.name} Service Points Across 20+ States in India — Pincode Locator`,
@@ -61,12 +62,14 @@ export default function LocationsPage() {
             </p>
           </div>
           <div className="lg:col-span-5">
-            <div className="aspect-[16/9] overflow-hidden rounded-2xl border border-navy-800 bg-navy-900 shadow-md">
-              <img
-                src="/images/india-phygital-network.jpg"
+            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-navy-800 bg-navy-900 shadow-md">
+              <OptimizedImage
+                src="/images/india-phygital-network.webp"
                 alt="Visualization of connected local service point hubs across 20+ Indian states"
-                loading="eager"
-                className="h-full w-full object-cover"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover"
               />
             </div>
           </div>

@@ -6,6 +6,7 @@ import {
   Users,
 } from "lucide-react";
 import { BRAND_CONFIG } from "@/config/brand";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 
 const PILLARS = [
   {
@@ -62,12 +63,13 @@ export function WhyChooseUs() {
             <p className="mt-3 text-sm leading-relaxed text-slate-300">
               Most Indian compliance platforms are purely online ticket queues. We built a phygital network combining CA/CS precision with neighborhood offices across 20+ states.
             </p>
-            <div className="mt-6 aspect-[16/9] overflow-hidden rounded-2xl border border-navy-800 bg-navy-950 shadow-lg">
-              <img
-                src="/images/how-it-works-whatsapp.jpg"
+            <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-2xl border border-navy-800 bg-navy-950 shadow-lg">
+              <OptimizedImage
+                src="/images/how-it-works-whatsapp.webp"
                 alt="3D glassmorphic illustration showing WhatsApp consultation, verification shield, location pin, and local office connection"
-                loading="lazy"
-                className="h-full w-full object-cover"
+                fill
+                sizes="(max-width: 1024px) 100vw, 33vw"
+                className="object-cover"
               />
             </div>
           </div>

@@ -22,6 +22,7 @@ import {
 import { LeadCaptureForm } from "@/components/lead/LeadCaptureForm";
 import { McaNameSearchWidget } from "@/components/mca/McaNameSearchWidget";
 import { FaqAccordion } from "@/components/seo/FaqAccordion";
+import { DeliverablePreview } from "@/components/seo/DeliverablePreview";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Private Limited Company Registration in Odisha — ROC Cuttack Filing",
@@ -203,6 +204,8 @@ export default function PvtLtdOdishaPage() {
                 </p>
               </div>
             </div>
+
+            <DeliverablePreview variant="pvt-ltd-odisha" />
 
             <McaNameSearchWidget variant="embedded" defaultEntityType="Pvt Ltd" />
 

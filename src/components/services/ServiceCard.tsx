@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Clock, MessageCircle } from "lucide-react";
 import type { ComplianceService } from "@/data/services";
 import { useLeadModal } from "@/context/LeadModalContext";
+import { CategoryArtBadge } from "@/components/ui/CategoryArtBadge";
 import { formatINR } from "@/lib/utils";
 
 interface ServiceCardProps {
@@ -16,11 +17,14 @@ export function ServiceCard({ service }: ServiceCardProps) {
 
   return (
     <article className="group flex h-full flex-col rounded-2xl border border-border-subtle bg-white p-5 shadow-[var(--shadow-card)] transition duration-200 hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-[var(--shadow-elevated)]">
-      {/* Top badges */}
+      {/* Top badges & custom brand-locked duotone art */}
       <div className="flex items-center justify-between gap-2">
-        <span className="truncate rounded-full border border-border-subtle bg-surface-tinted px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-brand-800">
-          {service.categoryLabel.split(" ")[0]}
-        </span>
+        <div className="flex min-w-0 items-center gap-2.5">
+          <CategoryArtBadge category={service.category} size="sm" />
+          <span className="truncate rounded-full border border-border-subtle bg-surface-tinted px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-brand-800">
+            {service.categoryLabel.split(" ")[0]}
+          </span>
+        </div>
         {service.badgeText ? (
           <span className="shrink-0 rounded-full border border-brand-200/70 bg-brand-50 px-2.5 py-0.5 text-[11px] font-bold text-brand-700">
             {service.badgeText}

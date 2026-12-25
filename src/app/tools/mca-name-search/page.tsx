@@ -15,6 +15,7 @@ import {
   buildPageMetadata,
 } from "@/lib/seo";
 import { McaNameSearchWidget } from "@/components/mca/McaNameSearchWidget";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Free MCA Company Name Search Online India — Pvt Ltd, LLP & OPC Check",
@@ -111,12 +112,14 @@ export default function McaNameSearchPage() {
             </p>
           </div>
           <div className="lg:col-span-5">
-            <div className="aspect-[3/2] overflow-hidden rounded-2xl border border-orange-200/80 bg-white shadow-sm shadow-orange-100/50">
-              <img
-                src="/images/mca-tool-hero.jpg"
-                alt="Editorial illustration of a cobalt magnifying glass inspecting company registry cards with emerald checkmarks"
-                loading="eager"
-                className="h-full w-full object-cover"
+            <div className="relative aspect-[3/2] overflow-hidden rounded-2xl border border-orange-200/80 bg-white shadow-sm shadow-orange-100/50">
+              <OptimizedImage
+                src="/images/mca-tool-hero.webp"
+                alt="Editorial illustration of a magnifying glass inspecting company registry cards with verified checkmarks"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover"
               />
             </div>
           </div>

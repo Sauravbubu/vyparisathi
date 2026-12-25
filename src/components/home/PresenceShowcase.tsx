@@ -10,6 +10,7 @@ import {
   getServicePointsByState,
 } from "@/data/locations";
 import { useLocation } from "@/context/LocationContext";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { cn } from "@/lib/utils";
 import { buildBranchDirectWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -97,11 +98,12 @@ export function PresenceShowcase() {
           <div className="lg:col-span-4">
             <div className="flex h-full flex-col rounded-2xl border border-orange-200/80 bg-white p-5 shadow-sm shadow-orange-100/50">
               <div className="relative mb-4 aspect-[16/9] w-full overflow-hidden rounded-xl border border-navy-800 bg-navy-900">
-                <img
-                  src="/images/india-phygital-network.jpg"
+                <OptimizedImage
+                  src="/images/india-phygital-network.webp"
                   alt="Map visualization of active local service points across 20+ Indian states"
-                  loading="lazy"
-                  className="h-full w-full object-cover"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent" />
                 <span className="absolute bottom-2.5 left-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-navy-950/70 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300 backdrop-blur-sm">
